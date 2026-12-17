@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, BookOpen, FileText, Palette, Presentation } from 'lucide-react';
 import { LandingView, ResourceId, SessionId } from './components/LandingView';
+import { ThemeSwitcher } from './components/ThemeSwitcher';
 import { SlideshowView } from './components/SlideshowView';
 import { LessonPlanView } from './components/LessonPlanView';
 import { WorksheetView } from './components/WorksheetView';
@@ -305,7 +306,15 @@ export default function App() {
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         {activePage === 'landing' ? (
-          <LandingView onSelectSession={openSession} />
+          <>
+            <div className="no-print flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs sm:text-sm font-medium text-slate-500">
+                10 séances progressives · Diaporamas, fiches et supports élèves
+              </span>
+              <ThemeSwitcher />
+            </div>
+            <LandingView onSelectSession={openSession} />
+          </>
         ) : (
           <>
             {/* Session Header + 4 Direct-Access Resource Buttons (hidden on print) */}
@@ -320,7 +329,11 @@ export default function App() {
                   Toutes les séances
                 </button>
 
-                <div className="flex flex-wrap items-center gap-2 xl:hidden">
+                <div className="flex items-center gap-3 ml-auto">
+                  <ThemeSwitcher />
+                </div>
+
+                <div className="w-full flex flex-wrap items-center gap-2 xl:hidden">
                   <button
                     type="button"
                     onClick={() => openSession('seance1', activeResource)}

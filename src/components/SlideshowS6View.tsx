@@ -1,12 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-  ChevronLeft,
-  ChevronRight,
   HeartHandshake,
-  Maximize2,
-  Minimize2,
   RotateCcw,
 } from 'lucide-react';
+import { SlideshowStageShell } from './SlideshowStageShell';
 import {
   S6_OBSERVATION_SCENES,
   S6SceneId,
@@ -36,7 +33,6 @@ export const SlideshowS6View: React.FC = () => {
     >
   >({});
 
-  const stageRef = useRef<HTMLDivElement>(null);
   const currentSlide = SLIDES_S6[currentIndex];
 
   useEffect(() => {
@@ -61,18 +57,8 @@ export const SlideshowS6View: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isProjectionMode]);
 
-  const toggleProjectionMode = async () => {
-    const next = !isProjectionMode;
-    setIsProjectionMode(next);
-    try {
-      if (next && stageRef.current && stageRef.current.requestFullscreen) {
-        await stageRef.current.requestFullscreen();
-      } else if (!next && document.fullscreenElement) {
-        await document.exitFullscreen();
-      }
-    } catch {
-      // Fallback to CSS full-viewport projection overlay automatically
-    }
+  const toggleProjectionMode = () => {
+    setIsProjectionMode((prev) => !prev);
   };
 
   const handleClassifyScene = (sceneId: S6SceneId, choice: boolean) => {
@@ -297,106 +283,21 @@ export const SlideshowS6View: React.FC = () => {
   };
 
   return (
-    <div
-      ref={stageRef}
-      className={
-        isProjectionMode
-          ? 'fixed inset-0 z-50 bg-slate-50 flex flex-col justify-between p-6 sm:p-10 overflow-y-auto'
-          : 'space-y-5'
-      }
+    <SlideshowStageShell
+      sessionLabel="Séance 6 — Le droit à la différence"
+      slides={SLIDES_S6}
+      currentIndex={currentIndex}
+      isProjectionMode={isProjectionMode}
+      onToggleProjection={toggleProjectionMode}
+      onExitProjection={() => setIsProjectionMode(false)}
+      onPrev={() => setCurrentIndex((prev) => prevSlideIndex(prev, SLIDES_S6.length))}
+      onNext={() => setCurrentIndex((prev) => nextSlideIndex(prev, SLIDES_S6.length))}
+      onSelectSlide={setCurrentIndex}
+      teacherPrompt={currentSlide.teacherPrompt}
+      stageTestId="slide-stage-s6"
+      selectorAriaLabel="Sélecteur de diapositives Séance 6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="text-sm font-bold text-slate-900 tabular-nums">
-            Diapositive {currentIndex + 1} / {SLIDES_S6.length}
-          </span>
-          <span className="text-slate-300" aria-hidden="true">·</span>
-          <span className="text-sm text-slate-500 hidden sm:inline">
-            Raccourcis clavier : flèches gauche / droite
-          </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={toggleProjectionMode}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
-        >
-          {isProjectionMode ? (
-            <>
-              <Minimize2 className="w-4 h-4" />
-              Quitter la projection
-            </>
-          ) : (
-            <>
-              <Maximize2 className="w-4 h-4" />
-              Plein écran / Projection classe
-            </>
-          )}
-        </button>
-      </div>
-
-      <section
-        aria-live="polite"
-        data-testid="slide-stage-s6"
-        className={`rounded-3xl border border-slate-200 bg-white shadow-sm p-6 sm:p-10 flex flex-col justify-center ${
-          isProjectionMode ? 'flex-1 my-4' : 'min-h-[460px]'
-        }`}
-      >
-        {renderSlideVisual()}
-      </section>
-
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={() => setCurrentIndex((prev) => prevSlideIndex(prev, SLIDES_S6.length))}
-          disabled={currentIndex === 0}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap"
-        >
-          <ChevronLeft className="w-5 h-5" />
-          Précédent
-        </button>
-
-        <nav aria-label="Sélecteur de diapositives Séance 6" className="flex flex-wrap items-center justify-center gap-1.5">
-          {SLIDES_S6.map((slide, idx) => {
-            const active = idx === currentIndex;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                onClick={() => setCurrentIndex(idx)}
-                aria-label={`Diapositive ${idx + 1} : ${slide.title}`}
-                aria-current={active ? 'step' : undefined}
-                className={`w-9 h-9 text-sm font-bold rounded-lg transition-colors tabular-nums cursor-pointer ${
-                  active
-                    ? 'bg-sky-600 text-white'
-                    : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
-                }`}
-              >
-                {idx + 1}
-              </button>
-            );
-          })}
-        </nav>
-
-        <button
-          type="button"
-          onClick={() => setCurrentIndex((prev) => nextSlideIndex(prev, SLIDES_S6.length))}
-          disabled={currentIndex === SLIDES_S6.length - 1}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl bg-sky-600 text-white hover:bg-sky-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap"
-        >
-          Suivant
-          <ChevronRight className="w-5 h-5" />
-        </button>
-      </div>
-
-      {!isProjectionMode && (
-        <aside className="rounded-2xl border border-slate-200 bg-slate-50/80 px-5 py-4">
-          <p className="text-xs font-semibold text-slate-500">
-            Repère pour l’enseignant · Diapositive {currentIndex + 1}
-          </p>
-          <p className="text-sm text-slate-700 mt-1">{currentSlide.teacherPrompt}</p>
-        </aside>
-      )}
-    </div>
+      {renderSlideVisual()}
+    </SlideshowStageShell>
   );
 };
