@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
-import { ArrowLeft, BookOpen, FileText, Palette, Presentation } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle2, Download, FileText, Palette, Presentation } from 'lucide-react';
 import { LandingView, ResourceId, SessionId } from './components/LandingView';
 import { ThemeSwitcher } from './components/ThemeSwitcher';
+import { PRINTABLE_MATERIALS_BY_SESSION } from './data/printableMaterials';
+import { downloadSessionMaterialPdf } from './utils/materialPdfHelpers';
+import { formatExportConfirmation } from './utils/exportHelpers';
 import { SlideshowView } from './components/SlideshowView';
 import { LessonPlanView } from './components/LessonPlanView';
 import { WorksheetView } from './components/WorksheetView';
@@ -120,11 +123,22 @@ const SESSION_HEADERS: Record<SessionId, { meta: string; title: string }> = {
 export default function App() {
   const [activePage, setActivePage] = useState<AppPage>('landing');
   const [activeResource, setActiveResource] = useState<ResourceId>('diaporama');
+  const [materialNotice, setMaterialNotice] = useState<string | null>(null);
 
   const openSession = (session: SessionId, resource: ResourceId = 'diaporama') => {
     setActivePage(session);
     setActiveResource(resource);
+    setMaterialNotice(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleDownloadSessionMaterial = (session: SessionId) => {
+    const mat = PRINTABLE_MATERIALS_BY_SESSION[session];
+    if (!mat) return;
+    downloadSessionMaterialPdf(session);
+    setMaterialNotice(
+      formatExportConfirmation(`Le matériel imprimable (Séance ${mat.sessionNumber})`, 'pdf')
+    );
   };
 
   const handleHeaderAction = () => {
@@ -447,14 +461,38 @@ export default function App() {
                 </div>
               </div>
 
-              <div>
-                <p className="text-xs sm:text-sm font-medium text-slate-500">
-                  {SESSION_HEADERS[activePage].meta}
-                </p>
-                <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
-                  {SESSION_HEADERS[activePage].title}
-                </h1>
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p className="text-xs sm:text-sm font-medium text-slate-500">
+                    {SESSION_HEADERS[activePage].meta}
+                  </p>
+                  <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                    {SESSION_HEADERS[activePage].title}
+                  </h1>
+                </div>
+
+                {PRINTABLE_MATERIALS_BY_SESSION[activePage] && (
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadSessionMaterial(activePage)}
+                    title={PRINTABLE_MATERIALS_BY_SESSION[activePage]?.title}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Download className="w-4 h-4 shrink-0" />
+                    <span>Télécharger le matériel (PDF)</span>
+                  </button>
+                )}
               </div>
+
+              {materialNotice && (
+                <div
+                  role="status"
+                  className="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs sm:text-sm font-medium text-emerald-900"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>{materialNotice}</span>
+                </div>
+              )}
 
               <div
                 role="tablist"

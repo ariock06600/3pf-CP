@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Download } from 'lucide-react';
+import { CheckCircle2, Download, Scissors } from 'lucide-react';
 import { LESSON_PLAN_S9 } from '../data/session9Data';
 import { downloadLessonPlanS9Pdf, formatExportConfirmation } from '../utils/exportHelpers';
+import { downloadSessionMaterialPdf } from '../utils/materialPdfHelpers';
+import { PrintableMaterialCard } from './PrintableMaterialCard';
 
 export const LessonPlanS9View: React.FC = () => {
   const [confirmation, setConfirmation] = useState<string | null>(null);
@@ -9,6 +11,11 @@ export const LessonPlanS9View: React.FC = () => {
   const handleDownloadPdf = () => {
     downloadLessonPlanS9Pdf();
     setConfirmation(formatExportConfirmation('La fiche pédagogique (Séance 9)', 'pdf'));
+  };
+
+  const handleDownloadMaterialPdf = () => {
+    downloadSessionMaterialPdf('seance9');
+    setConfirmation(formatExportConfirmation('Le matériel imprimable (Séance 9)', 'pdf'));
   };
 
   return (
@@ -23,6 +30,14 @@ export const LessonPlanS9View: React.FC = () => {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={handleDownloadMaterialPdf}
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <Scissors className="w-4 h-4" />
+            Télécharger le matériel (PDF)
+          </button>
           <button
             type="button"
             onClick={handleDownloadPdf}
@@ -88,6 +103,7 @@ export const LessonPlanS9View: React.FC = () => {
               </div>
             ))}
           </div>
+          <PrintableMaterialCard sessionId="seance9" />
         </section>
 
         <section className="space-y-4">
