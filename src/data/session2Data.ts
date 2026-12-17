@@ -59,7 +59,7 @@ export const BUBBLE_OBSERVATION_SCENES: BubbleObservationScene[] = [
 export const SLIDES_S2: BubbleSlideData[] = [
   {
     id: 1,
-    kicker: 'CP · Vivre-ensemble (pHARe / EMC) · Séance 2',
+    kicker: 'CP · Vivre-ensemble (3PF / EMC) · Séance 2',
     title: 'Dans ma bulle',
     subtitle: 'Comprendre la notion d’espace personnel et le respect du corps de l’autre',
     kind: 'intro',
@@ -184,7 +184,7 @@ export const SLIDES_S2: BubbleSlideData[] = [
 ];
 
 export const LESSON_PLAN_S2 = {
-  headerMeta: 'Niveau : CP · Programme pHARe / EMC · Prévention primaire · Séance 2',
+  headerMeta: 'Niveau : CP · Programme 3PF / EMC · Prévention primaire · Séance 2',
   title: 'Dans ma bulle : comprendre l’espace personnel et le respect du corps de l’autre',
   durationTotal: '45 minutes',
   objectives: [
@@ -196,7 +196,7 @@ export const LESSON_PLAN_S2 = {
   competencies: [
     'EMC — Respecter autrui : respecter le corps de l’autre, demander son accord avant tout contact.',
     'EMC — Se sentir membre d’une collectivité : appliquer les règles de sécurité et de bienveillance dans le rang et la cour.',
-    'pHARe — Prévention primaire : repérer les premiers signes d’intrusion ou de bousculade et savoir solliciter l’adulte.',
+    '3PF — Prévention primaire : repérer les premiers signes d’intrusion ou de bousculade et savoir solliciter l’adulte.',
   ],
   materials: [
     {

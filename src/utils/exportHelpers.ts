@@ -286,7 +286,7 @@ export function downloadWorksheetPdf(): string {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(71, 85, 105);
-  doc.text('CP · Vivre-ensemble (pHARe / EMC) · Séance 1', margin + 5, s1Layout.headerTop + 6.5);
+  doc.text('CP · Vivre-ensemble (3PF / EMC) · Séance 1', margin + 5, s1Layout.headerTop + 6.5);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -467,7 +467,7 @@ export function downloadLessonPlanPdf(): string {
   };
 
   addBulletSection('Objectifs pédagogiques', LESSON_PLAN.objectives);
-  addBulletSection('Compétences visées (EMC / pHARe)', LESSON_PLAN.competencies);
+  addBulletSection('Compétences visées (EMC / 3PF)', LESSON_PLAN.competencies);
   addBulletSection(
     'Matériel de classe simple et économique',
     LESSON_PLAN.materials.map((m) => `${m.name} — ${m.detail}`)
@@ -582,7 +582,7 @@ export function downloadWorksheetS2Pdf(): string {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(71, 85, 105);
-  doc.text('CP · Vivre-ensemble (pHARe / EMC) · Séance 2', margin + 5, 19);
+  doc.text('CP · Vivre-ensemble (3PF / EMC) · Séance 2', margin + 5, 19);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -737,7 +737,7 @@ export function downloadLessonPlanS2Pdf(): string {
   };
 
   addBulletSection('Objectifs pédagogiques', LESSON_PLAN_S2.objectives);
-  addBulletSection('Compétences visées (EMC / pHARe)', LESSON_PLAN_S2.competencies);
+  addBulletSection('Compétences visées (EMC / 3PF)', LESSON_PLAN_S2.competencies);
   addBulletSection(
     'Matériel de classe simple et économique',
     LESSON_PLAN_S2.materials.map((m) => `${m.name} — ${m.detail}`)
@@ -801,7 +801,7 @@ export function downloadWorksheetS3Pdf(): string {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(71, 85, 105);
-  doc.text('CP · Vivre-ensemble (pHARe / EMC) · Séance 3', margin + 5, 19);
+  doc.text('CP · Vivre-ensemble (3PF / EMC) · Séance 3', margin + 5, 19);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -969,7 +969,7 @@ export function downloadLessonPlanS3Pdf(): string {
   };
 
   addBulletSection('Objectifs pédagogiques', LESSON_PLAN_S3.objectives);
-  addBulletSection('Compétences visées (EMC / pHARe)', LESSON_PLAN_S3.competencies);
+  addBulletSection('Compétences visées (EMC / 3PF)', LESSON_PLAN_S3.competencies);
   addBulletSection(
     'Matériel de classe simple et économique',
     LESSON_PLAN_S3.materials.map((m) => `${m.name} — ${m.detail}`)
@@ -1033,7 +1033,7 @@ export function downloadWorksheetS4Pdf(): string {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(71, 85, 105);
-  doc.text('CP · Vivre-ensemble (pHARe / EMC) · Séance 4', margin + 5, 19);
+  doc.text('CP · Vivre-ensemble (3PF / EMC) · Séance 4', margin + 5, 19);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -1191,7 +1191,7 @@ export function downloadLessonPlanS4Pdf(): string {
   };
 
   addBulletSection('Objectifs pédagogiques', LESSON_PLAN_S4.objectives);
-  addBulletSection('Compétences visées (EMC / pHARe)', LESSON_PLAN_S4.competencies);
+  addBulletSection('Compétences visées (EMC / 3PF)', LESSON_PLAN_S4.competencies);
   addBulletSection(
     'Matériel de classe simple et économique',
     LESSON_PLAN_S4.materials.map((m) => `${m.name} — ${m.detail}`)
@@ -1255,7 +1255,7 @@ export function downloadWorksheetS5Pdf(): string {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(71, 85, 105);
-  doc.text('CP · Vivre-ensemble (pHARe / EMC) · Séance 5', margin + 5, 19);
+  doc.text('CP · Vivre-ensemble (3PF / EMC) · Séance 5', margin + 5, 19);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -1417,7 +1417,7 @@ export function downloadLessonPlanS5Pdf(): string {
   };
 
   addBulletSection('Objectifs pédagogiques', LESSON_PLAN_S5.objectives);
-  addBulletSection('Compétences visées (EMC / pHARe)', LESSON_PLAN_S5.competencies);
+  addBulletSection('Compétences visées (EMC / 3PF)', LESSON_PLAN_S5.competencies);
   addBulletSection(
     'Matériel de classe simple et économique',
     LESSON_PLAN_S5.materials.map((m) => `${m.name} — ${m.detail}`)
@@ -1482,7 +1482,7 @@ export function downloadWorksheetS6Pdf(): string {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(71, 85, 105);
-  doc.text('CP · Vivre-ensemble (pHARe / EMC) · Séance 6', margin + 5, 19);
+  doc.text('CP · Vivre-ensemble (3PF / EMC) · Séance 6', margin + 5, 19);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -1649,7 +1649,7 @@ export function downloadLessonPlanS6Pdf(): string {
   };
 
   addBulletSection('Objectifs pédagogiques', LESSON_PLAN_S6.objectives);
-  addBulletSection('Compétences visées (EMC / pHARe)', LESSON_PLAN_S6.competencies);
+  addBulletSection('Compétences visées (EMC / 3PF)', LESSON_PLAN_S6.competencies);
   addBulletSection(
     'Matériel de classe simple et économique',
     LESSON_PLAN_S6.materials.map((m) => `${m.name} — ${m.detail}`)
@@ -1714,7 +1714,7 @@ export function downloadWorksheetS7Pdf(): string {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(71, 85, 105);
-  doc.text('CP · Vivre-ensemble (pHARe / EMC) · Séance 7', margin + 5, 19);
+  doc.text('CP · Vivre-ensemble (3PF / EMC) · Séance 7', margin + 5, 19);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -1891,7 +1891,7 @@ export function downloadLessonPlanS7Pdf(): string {
   };
 
   addBulletSection('Objectifs pédagogiques', LESSON_PLAN_S7.objectives);
-  addBulletSection('Compétences visées (EMC / pHARe)', LESSON_PLAN_S7.competencies);
+  addBulletSection('Compétences visées (EMC / 3PF)', LESSON_PLAN_S7.competencies);
   addBulletSection(
     'Matériel de classe simple et économique',
     LESSON_PLAN_S7.materials.map((m) => `${m.name} — ${m.detail}`)
@@ -1956,7 +1956,7 @@ export function downloadWorksheetS8Pdf(): string {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(71, 85, 105);
-  doc.text('CP · Vivre-ensemble (pHARe / EMC) · Séance 8', margin + 5, 19);
+  doc.text('CP · Vivre-ensemble (3PF / EMC) · Séance 8', margin + 5, 19);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -2118,7 +2118,7 @@ export function downloadLessonPlanS8Pdf(): string {
   };
 
   addBulletSection('Objectifs pédagogiques', LESSON_PLAN_S8.objectives);
-  addBulletSection('Compétences visées (EMC / pHARe)', LESSON_PLAN_S8.competencies);
+  addBulletSection('Compétences visées (EMC / 3PF)', LESSON_PLAN_S8.competencies);
   addBulletSection(
     'Matériel de classe simple et économique',
     LESSON_PLAN_S8.materials.map((m) => `${m.name} — ${m.detail}`)
@@ -2183,7 +2183,7 @@ export function downloadWorksheetS9Pdf(): string {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(71, 85, 105);
-  doc.text('CP · Vivre-ensemble (pHARe / EMC) · Séance 9', margin + 5, 19);
+  doc.text('CP · Vivre-ensemble (3PF / EMC) · Séance 9', margin + 5, 19);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -2371,7 +2371,7 @@ export function downloadLessonPlanS9Pdf(): string {
   };
 
   addBulletSection('Objectifs pédagogiques', LESSON_PLAN_S9.objectives);
-  addBulletSection('Compétences visées (EMC / pHARe)', LESSON_PLAN_S9.competencies);
+  addBulletSection('Compétences visées (EMC / 3PF)', LESSON_PLAN_S9.competencies);
   addBulletSection(
     'Matériel de classe simple et économique',
     LESSON_PLAN_S9.materials.map((m) => `${m.name} — ${m.detail}`)
@@ -2436,7 +2436,7 @@ export function downloadWorksheetS10Pdf(): string {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(71, 85, 105);
-  doc.text('CP · Vivre-ensemble (pHARe / EMC) · Séance 10', margin + 5, 19);
+  doc.text('CP · Vivre-ensemble (3PF / EMC) · Séance 10', margin + 5, 19);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -2614,7 +2614,7 @@ export function downloadLessonPlanS10Pdf(): string {
   };
 
   addBulletSection('Objectifs pédagogiques', LESSON_PLAN_S10.objectives);
-  addBulletSection('Compétences visées (EMC / pHARe)', LESSON_PLAN_S10.competencies);
+  addBulletSection('Compétences visées (EMC / 3PF)', LESSON_PLAN_S10.competencies);
   addBulletSection(
     'Matériel de classe simple et économique',
     LESSON_PLAN_S10.materials.map((m) => `${m.name} — ${m.detail}`)

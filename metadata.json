@@ -1,6 +1,6 @@
 {
   "name": "La météo des émotions — Séance 1 CP",
-  "description": "Application pédagogique interactive pour le niveau CP (programme pHARe / EMC) : diaporama 10 diapositives, fiche pédagogique, trace écrite et dessin à colorier imprimables.",
+  "description": "Application pédagogique interactive pour le niveau CP (programme 3PF / EMC) : diaporama 10 diapositives, fiche pédagogique, trace écrite et dessin à colorier imprimables.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

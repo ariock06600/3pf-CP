@@ -94,7 +94,7 @@ export const EMOTIONS: EmotionItem[] = [
 export const SLIDES: SlideData[] = [
   {
     id: 1,
-    kicker: 'CP · Vivre-ensemble (pHARe / EMC) · Séance 1',
+    kicker: 'CP · Vivre-ensemble (3PF / EMC) · Séance 1',
     title: 'La météo des émotions',
     subtitle: 'Nommer la joie, la tristesse, la colère et la peur sur des visages',
     kind: 'intro',
@@ -251,7 +251,7 @@ export const VIOLENCE_SCENARIOS: ViolenceScenario[] = [
 ];
 
 export const LESSON_PLAN = {
-  headerMeta: 'Niveau : CP · Programme pHARe / EMC · Prévention primaire · Séance 1',
+  headerMeta: 'Niveau : CP · Programme 3PF / EMC · Prévention primaire · Séance 1',
   title: 'La météo des émotions : nommer ses ressentis et distinguer jeu et violence',
   durationTotal: '45 minutes',
   objectives: [
@@ -263,7 +263,7 @@ export const LESSON_PLAN = {
   competencies: [
     'EMC — Respecter autrui : accepter les différences, comprendre que les mots et gestes ont un effet sur les autres.',
     'EMC — Réguler ses émotions : identifier et exprimer ses sentiments par un lexique simple.',
-    'pHARe — Prévention primaire : poser les bases du climat scolaire serein et de l’appel à l’adulte.',
+    '3PF — Prévention primaire : poser les bases du climat scolaire serein et de l’appel à l’adulte.',
   ],
   materials: [
     { name: 'Feuilles blanches A4', detail: 'Pour la trace écrite imprimée et les brouillons de dessin.' },

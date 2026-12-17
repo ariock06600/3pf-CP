@@ -195,7 +195,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onSelectSession }) => 
       {/* Clean hero header */}
       <section className="max-w-3xl space-y-3">
         <p className="text-sm font-medium text-sky-700">
-          École élémentaire · Niveau CP · Programme pHARe / EMC
+          École élémentaire · Niveau CP · Programme 3PF / EMC
         </p>
         <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
           Prévention primaire et vivre-ensemble au CP

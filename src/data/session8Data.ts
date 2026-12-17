@@ -88,7 +88,7 @@ export const S8_WORKSHEET_SITUATIONS: S8WorksheetSituation[] = [
 export const SLIDES_S8: S8SlideData[] = [
   {
     id: 1,
-    kicker: 'CP · Vivre-ensemble (pHARe / EMC) · Séance 8',
+    kicker: 'CP · Vivre-ensemble (3PF / EMC) · Séance 8',
     title: 'Rapporter ou demander de l’aide ?',
     subtitle: 'Distinguer la délation (pour embêter) de l’alerte (pour protéger)',
     kind: 'intro',
@@ -242,7 +242,7 @@ export const LESSON_PLAN_S8: {
   competencies: [
     'EMC : Comprendre le sens des règles de sécurité, coopérer et exercer son devoir d’entraide et d’alerte.',
     'Compétences psychosociales : Jugement moral adapté à l’âge, communication assertive et confiance envers les adultes.',
-    'Prévention pHARe : Lever le tabou du « rapporteur » pour permettre le signalement précoce des violences et du harcèlement.',
+    'Prévention 3PF : Lever le tabou du « rapporteur » pour permettre le signalement précoce des violences et du harcèlement.',
   ],
   materials: [
     {

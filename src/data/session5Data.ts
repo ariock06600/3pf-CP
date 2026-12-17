@@ -73,7 +73,7 @@ export const S5_WORKSHEET_REFLEXES: S5WorksheetReflexItem[] = [
 export const SLIDES_S5: S5SlideData[] = [
   {
     id: 1,
-    kicker: 'CP · Vivre-ensemble (pHARe / EMC) · Séance 5',
+    kicker: 'CP · Vivre-ensemble (3PF / EMC) · Séance 5',
     title: 'Dire « Stop ! »',
     subtitle: 'S’entraîner à dire non fermement avec sa voix et sa posture',
     kind: 'intro',
@@ -199,7 +199,7 @@ export const SLIDES_S5: S5SlideData[] = [
 ];
 
 export const LESSON_PLAN_S5 = {
-  headerMeta: 'Niveau : CP · Programme pHARe / EMC · Prévention primaire · Séance 5',
+  headerMeta: 'Niveau : CP · Programme 3PF / EMC · Prévention primaire · Séance 5',
   title: 'Dire « Stop ! » : S’entraîner à dire non fermement avec sa voix et sa posture',
   durationTotal: '45 minutes',
   objectives: [
@@ -211,7 +211,7 @@ export const LESSON_PLAN_S5 = {
   competencies: [
     'EMC — S’affirmer de manière pacifique et refuser de subir ou d’exercer une violence physique ou verbale.',
     'EMC — Respecter les limites et le consentement exprimés par ses camarades.',
-    'pHARe — Prévention primaire : développer des compétences psychosociales d’affirmation de soi et de recours à l’adulte.',
+    '3PF — Prévention primaire : développer des compétences psychosociales d’affirmation de soi et de recours à l’adulte.',
   ],
   materials: [
     {

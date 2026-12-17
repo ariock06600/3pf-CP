@@ -95,7 +95,7 @@ export const S10_WORKSHEET_GESTURES: S10WorksheetGesture[] = [
 export const SLIDES_S10: S10SlideData[] = [
   {
     id: 1,
-    kicker: 'CP · Vivre-ensemble (pHARe / EMC) · Séance 10',
+    kicker: 'CP · Vivre-ensemble (3PF / EMC) · Séance 10',
     title: 'Notre arbre de la gentillesse',
     subtitle: 'Créer une affiche collective des gestes qui font du bien à la classe',
     kind: 'intro',
@@ -248,7 +248,7 @@ export const LESSON_PLAN_S10: {
   competencies: [
     'EMC : Coopérer et prendre soin du climat de classe en agissant avec respect envers autrui.',
     'Compétences psychosociales : Empathie en acte, comportement prosocial et sentiment d’appartenance au groupe.',
-    'Prévention pHARe : Ancrer durablement des repères collectifs de bienveillance dans la vie de la classe.',
+    'Prévention 3PF : Ancrer durablement des repères collectifs de bienveillance dans la vie de la classe.',
   ],
   materials: [
     {

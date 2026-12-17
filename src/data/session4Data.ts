@@ -59,7 +59,7 @@ export const S4_SPEECH_BUBBLES: S4SpeechBubbleItem[] = [
 export const SLIDES_S4: S4SlideData[] = [
   {
     id: 1,
-    kicker: 'CP · Vivre-ensemble (pHARe / EMC) · Séance 4',
+    kicker: 'CP · Vivre-ensemble (3PF / EMC) · Séance 4',
     title: 'Les mots qui caressent, les mots qui piquent',
     subtitle: 'Prendre conscience de l’impact des paroles',
     kind: 'intro',
@@ -185,7 +185,7 @@ export const SLIDES_S4: S4SlideData[] = [
 ];
 
 export const LESSON_PLAN_S4 = {
-  headerMeta: 'Niveau : CP · Programme pHARe / EMC · Prévention primaire · Séance 4',
+  headerMeta: 'Niveau : CP · Programme 3PF / EMC · Prévention primaire · Séance 4',
   title: 'Les mots qui caressent, les mots qui piquent : Prendre conscience de l’impact des paroles',
   durationTotal: '45 minutes',
   objectives: [
@@ -197,7 +197,7 @@ export const LESSON_PLAN_S4 = {
   competencies: [
     'EMC — Respecter autrui : utiliser un langage bienveillant et refuser les moqueries et paroles humiliantes.',
     'EMC — Exprimer ses sentiments et écouter ceux des autres avec empathie.',
-    'pHARe — Prévention primaire : repérer les violences verbales répétées et oser demander de l’aide.',
+    '3PF — Prévention primaire : repérer les violences verbales répétées et oser demander de l’aide.',
   ],
   materials: [
     {

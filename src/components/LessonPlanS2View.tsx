@@ -67,7 +67,7 @@ export const LessonPlanS2View: React.FC = () => {
             </ul>
           </div>
           <div className="space-y-2.5">
-            <h3 className="text-base font-bold text-sky-800">Compétences visées (EMC / pHARe)</h3>
+            <h3 className="text-base font-bold text-sky-800">Compétences visées (EMC / 3PF)</h3>
             <ul className="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5">
               {LESSON_PLAN_S2.competencies.map((comp) => (
                 <li key={comp}>{comp}</li>

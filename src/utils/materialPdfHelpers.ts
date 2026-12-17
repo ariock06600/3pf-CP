@@ -50,7 +50,7 @@ function drawKitPageHeader(
   doc.setFontSize(8.5);
   doc.setTextColor(3, 105, 161);
   doc.text(
-    `CP · Vivre-ensemble (pHARe / EMC) · Séance ${sessionNumber} · Matériel de classe à imprimer`,
+    `CP · Vivre-ensemble (3PF / EMC) · Séance ${sessionNumber} · Matériel de classe à imprimer`,
     MARGIN + 5,
     16.5
   );

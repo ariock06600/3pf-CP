@@ -79,43 +79,43 @@ const RESOURCE_TABS: NavResourceItem[] = [
 
 const SESSION_HEADERS: Record<SessionId, { meta: string; title: string }> = {
   seance1: {
-    meta: 'CP · Programme pHARe / EMC · Séance 1 : Comprendre ses ressentis, distinguer le jeu de la violence et oser parler',
+    meta: 'CP · Programme 3PF / EMC · Séance 1 : Comprendre ses ressentis, distinguer le jeu de la violence et oser parler',
     title: 'Séance 1 — La météo des émotions',
   },
   seance2: {
-    meta: 'CP · Programme pHARe / EMC · Séance 2 : Comprendre l’espace personnel et le respect du corps de l’autre',
+    meta: 'CP · Programme 3PF / EMC · Séance 2 : Comprendre l’espace personnel et le respect du corps de l’autre',
     title: 'Séance 2 — Dans ma bulle',
   },
   seance3: {
-    meta: 'CP · Programme pHARe / EMC · Séance 3 : Différencier la bagarre pour jouer de la bagarre qui fait mal',
+    meta: 'CP · Programme 3PF / EMC · Séance 3 : Différencier la bagarre pour jouer de la bagarre qui fait mal',
     title: 'Séance 3 — Pour de vrai ou pour de faux ?',
   },
   seance4: {
-    meta: 'CP · Programme pHARe / EMC · Séance 4 : Prendre conscience de l’impact des paroles',
+    meta: 'CP · Programme 3PF / EMC · Séance 4 : Prendre conscience de l’impact des paroles',
     title: 'Séance 4 — Les mots qui caressent, les mots qui piquent',
   },
   seance5: {
-    meta: 'CP · Programme pHARe / EMC · Séance 5 : S’entraîner à dire non fermement avec sa voix et sa posture',
+    meta: 'CP · Programme 3PF / EMC · Séance 5 : S’entraîner à dire non fermement avec sa voix et sa posture',
     title: 'Séance 5 — Dire « Stop ! »',
   },
   seance6: {
-    meta: 'CP · Programme pHARe / EMC · Séance 6 : Découvrir qu’on peut aimer des choses différentes et rester amis',
+    meta: 'CP · Programme 3PF / EMC · Séance 6 : Découvrir qu’on peut aimer des choses différentes et rester amis',
     title: 'Séance 6 — Le droit à la différence',
   },
   seance7: {
-    meta: 'CP · Programme pHARe / EMC · Séance 7 : Repérer un camarade isolé et apprendre à l’inviter à jouer',
+    meta: 'CP · Programme 3PF / EMC · Séance 7 : Repérer un camarade isolé et apprendre à l’inviter à jouer',
     title: 'Séance 7 — Tout seul dans la cour',
   },
   seance8: {
-    meta: 'CP · Programme pHARe / EMC · Séance 8 : Distinguer la délation (pour embêter) de l’alerte (pour protéger)',
+    meta: 'CP · Programme 3PF / EMC · Séance 8 : Distinguer la délation (pour embêter) de l’alerte (pour protéger)',
     title: 'Séance 8 — Rapporter ou demander de l’aide ?',
   },
   seance9: {
-    meta: 'CP · Programme pHARe / EMC · Séance 9 : Identifier tous les adultes de confiance dans l’école',
+    meta: 'CP · Programme 3PF / EMC · Séance 9 : Identifier tous les adultes de confiance dans l’école',
     title: 'Séance 9 — La chaîne des adultes',
   },
   seance10: {
-    meta: 'CP · Programme pHARe / EMC · Séance 10 : Créer une affiche collective des gestes qui font du bien à la classe',
+    meta: 'CP · Programme 3PF / EMC · Séance 10 : Créer une affiche collective des gestes qui font du bien à la classe',
     title: 'Séance 10 — Notre arbre de la gentillesse',
   },
 };
@@ -161,7 +161,7 @@ export default function App() {
             onClick={() => setActivePage('landing')}
             className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Parcours pHARe · CP
+            Parcours 3PF · CP
           </button>
 
           <nav
@@ -625,7 +625,7 @@ export default function App() {
 
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Parcours CP · Prévention pHARe / EMC · Séances 1 à 10</span>
+          <span>Parcours CP · Prévention 3PF / EMC · Séances 1 à 10</span>
           <span>Supports téléchargeables au format A4</span>
         </div>
       </footer>

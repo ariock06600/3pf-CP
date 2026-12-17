@@ -107,7 +107,7 @@ export const S7_WORKSHEET_GESTURES: S7GestureItem[] = [
 export const SLIDES_S7: S7SlideData[] = [
   {
     id: 1,
-    kicker: 'CP · Vivre-ensemble (pHARe / EMC) · Séance 7',
+    kicker: 'CP · Vivre-ensemble (3PF / EMC) · Séance 7',
     title: 'Tout seul dans la cour',
     subtitle: 'Repérer un camarade isolé et apprendre à l’inviter à jouer',
     kind: 'intro',
@@ -220,7 +220,7 @@ export const SLIDES_S7: S7SlideData[] = [
     ],
     highlightText: 'Prévenir un adulte pour protéger un camarade, ce n’est pas rapporter : c’est aider !',
     teacherPrompt:
-      'Rappeler la règle d’or pHARe : dès qu’une situation dure ou qu’on voit un élève rejeté, on alerte un adulte référent dans la cour.',
+      'Rappeler la règle d’or 3PF : dès qu’une situation dure ou qu’on voit un élève rejeté, on alerte un adulte référent dans la cour.',
   },
   {
     id: 10,
@@ -260,7 +260,7 @@ export const LESSON_PLAN_S7: {
   competencies: [
     'EMC : Développer l’attention à autrui, la solidarité et la coopération dans la cour de récréation.',
     'Compétences psychosociales : Empathie active, communication positive et respect du consentement de l’autre.',
-    'Prévention pHARe : Lutter contre l’exclusion silencieuse et savoir alerter un adulte référent.',
+    'Prévention 3PF : Lutter contre l’exclusion silencieuse et savoir alerter un adulte référent.',
   ],
   materials: [
     {

@@ -96,7 +96,7 @@ export const S9_CHAIN_LINKS: S9ChainLinkItem[] = [
 export const SLIDES_S9: S9SlideData[] = [
   {
     id: 1,
-    kicker: 'CP · Vivre-ensemble (pHARe / EMC) · Séance 9',
+    kicker: 'CP · Vivre-ensemble (3PF / EMC) · Séance 9',
     title: 'La chaîne des adultes',
     subtitle: 'Identifier tous les adultes de confiance dans l’école',
     kind: 'intro',
@@ -250,7 +250,7 @@ export const LESSON_PLAN_S9: {
   competencies: [
     'EMC : Connaître les adultes ressources de son établissement et oser recourir à leur protection.',
     'Compétences psychosociales : Demande d’aide, confiance en soi et repérage des ressources de sécurité.',
-    'Prévention pHARe : Briser l’isolement en multipliant les interlocuteurs identifiés dans l’école.',
+    'Prévention 3PF : Briser l’isolement en multipliant les interlocuteurs identifiés dans l’école.',
   ],
   materials: [
     {

@@ -74,7 +74,7 @@ export const S6_TASTES: S6TasteItem[] = [
 export const SLIDES_S6: S6SlideData[] = [
   {
     id: 1,
-    kicker: 'CP · Vivre-ensemble (pHARe / EMC) · Séance 6',
+    kicker: 'CP · Vivre-ensemble (3PF / EMC) · Séance 6',
     title: 'Le droit à la différence',
     subtitle: 'Découvrir qu’on peut aimer des choses différentes et rester amis',
     kind: 'intro',
@@ -207,7 +207,7 @@ export const LESSON_PLAN_S6 = {
   competencies: [
     'EMC : Respecter autrui et accepter les différences (goûts, aspect physique, culture, rythme).',
     'Compétences psychosociales : Empathie, ouverture aux autres et affirmation sereine de ses goûts.',
-    'Prévention pHARe : Refuser les moqueries et l’exclusion liées à une différence.',
+    'Prévention 3PF : Refuser les moqueries et l’exclusion liées à une différence.',
   ],
   materials: [
     {

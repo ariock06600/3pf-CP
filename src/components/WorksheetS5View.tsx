@@ -48,7 +48,7 @@ export const WorksheetS5View: React.FC = () => {
       <article className="print-only-sheet max-w-[210mm] mx-auto rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 space-y-6 text-slate-900">
         <header className="rounded-xl border border-slate-300 p-4 space-y-3">
           <p className="text-xs font-medium text-slate-500">
-            CP · Vivre-ensemble (pHARe / EMC) · Séance 5
+            CP · Vivre-ensemble (3PF / EMC) · Séance 5
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-base font-semibold text-slate-900">
             <div className="flex items-end gap-2">

@@ -59,7 +59,7 @@ export const S3_OBSERVATION_SCENES: S3ObservationScene[] = [
 export const SLIDES_S3: S3SlideData[] = [
   {
     id: 1,
-    kicker: 'CP · Vivre-ensemble (pHARe / EMC) · Séance 3',
+    kicker: 'CP · Vivre-ensemble (3PF / EMC) · Séance 3',
     title: 'Pour de vrai ou pour de faux ?',
     subtitle: 'Différencier la bagarre pour jouer de la bagarre qui fait mal',
     kind: 'intro',
@@ -188,7 +188,7 @@ export const SLIDES_S3: S3SlideData[] = [
 ];
 
 export const LESSON_PLAN_S3 = {
-  headerMeta: 'Niveau : CP · Programme pHARe / EMC · Prévention primaire · Séance 3',
+  headerMeta: 'Niveau : CP · Programme 3PF / EMC · Prévention primaire · Séance 3',
   title: 'Pour de vrai ou pour de faux ? Différencier la bagarre pour jouer de la bagarre qui fait mal',
   durationTotal: '45 minutes',
   objectives: [
@@ -200,7 +200,7 @@ export const LESSON_PLAN_S3 = {
   competencies: [
     'EMC — Respecter autrui : refuser toute forme de violence physique ou verbale, même sous couvert de jeu.',
     'EMC — Développer le discernement moral : évaluer l’effet de ses actes sur les ressentis d’un camarade.',
-    'pHARe — Prévention primaire : distinguer jeux de cour, bousculades et comportements violents répétés.',
+    '3PF — Prévention primaire : distinguer jeux de cour, bousculades et comportements violents répétés.',
   ],
   materials: [
     {
