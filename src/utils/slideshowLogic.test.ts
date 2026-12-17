@@ -22,6 +22,10 @@ import {
   isS7GameComplete,
   checkAlertVsTattleClassification,
   isS8GameComplete,
+  checkTrustedAdultChoice,
+  isS9GameComplete,
+  checkKindnessTreeGesture,
+  isS10GameComplete,
   TOTAL_SLIDES,
 } from './slideshowLogic';
 
@@ -247,5 +251,61 @@ test('checkAlertVsTattleClassification distinguishes protecting alert from non-d
     true
   );
 });
+
+test('checkTrustedAdultChoice matches school-day situations to nearest trusted adult', () => {
+  const okYard = checkTrustedAdultChoice('souci_cour', 'surveillant_cour');
+  assert.equal(okYard.isCorrect, true);
+
+  const badCanteen = checkTrustedAdultChoice('inquietude_cantine', 'enseignant_aesh');
+  assert.equal(badCanteen.isCorrect, false);
+
+  const okClass = checkTrustedAdultChoice('gene_classe', 'enseignant_aesh');
+  assert.equal(okClass.isCorrect, true);
+
+  assert.equal(
+    isS9GameComplete({
+      souci_cour: { isCorrect: true },
+      inquietude_cantine: { isCorrect: true },
+    }),
+    false
+  );
+  assert.equal(
+    isS9GameComplete({
+      souci_cour: { isCorrect: true },
+      inquietude_cantine: { isCorrect: true },
+      gene_classe: { isCorrect: true },
+    }),
+    true
+  );
+});
+
+test('checkKindnessTreeGesture distinguishes kind acts making the tree grow from pushing', () => {
+  const okPickUp = checkKindnessTreeGesture('aider_ramasser', 'pousse');
+  assert.equal(okPickUp.isCorrect, true);
+
+  const badPush = checkKindnessTreeGesture('bousculer_rang', 'pousse');
+  assert.equal(badPush.isCorrect, false);
+
+  const okInvite = checkKindnessTreeGesture('inviter_cour', 'pousse');
+  assert.equal(okInvite.isCorrect, true);
+
+  assert.equal(
+    isS10GameComplete({
+      aider_ramasser: { isCorrect: true },
+      bousculer_rang: { isCorrect: true },
+    }),
+    false
+  );
+  assert.equal(
+    isS10GameComplete({
+      aider_ramasser: { isCorrect: true },
+      bousculer_rang: { isCorrect: true },
+      inviter_cour: { isCorrect: true },
+    }),
+    true
+  );
+});
+
+
 
 

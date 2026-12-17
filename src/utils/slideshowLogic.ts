@@ -6,6 +6,16 @@ import { S5_OBSERVATION_SCENES, S5PostureSceneId } from '../data/session5Data';
 import { S6_OBSERVATION_SCENES, S6SceneId } from '../data/session6Data';
 import { S7_OBSERVATION_SCENES, S7SceneId } from '../data/session7Data';
 import { S8_OBSERVATION_SCENES, S8SceneId } from '../data/session8Data';
+import {
+  S9_OBSERVATION_SCENES,
+  S9AdultChoiceId,
+  S9SceneId,
+} from '../data/session9Data';
+import {
+  S10_OBSERVATION_SCENES,
+  S10SceneId,
+  S10TreeChoice,
+} from '../data/session10Data';
 
 export const TOTAL_SLIDES = 10;
 
@@ -190,5 +200,47 @@ export function isS8GameComplete(
 ): boolean {
   return S8_OBSERVATION_SCENES.every((s) => answers[s.id]?.isCorrect === true);
 }
+
+export function checkTrustedAdultChoice(
+  sceneId: S9SceneId,
+  chosenAdult: S9AdultChoiceId
+): { isCorrect: boolean; explanation: string } {
+  const found = S9_OBSERVATION_SCENES.find((s) => s.id === sceneId);
+  if (!found) {
+    return { isCorrect: false, explanation: '' };
+  }
+  return {
+    isCorrect: found.expectedAdult === chosenAdult,
+    explanation: found.explanation,
+  };
+}
+
+export function isS9GameComplete(
+  answers: Partial<Record<S9SceneId, { isCorrect: boolean }>>
+): boolean {
+  return S9_OBSERVATION_SCENES.every((s) => answers[s.id]?.isCorrect === true);
+}
+
+export function checkKindnessTreeGesture(
+  sceneId: S10SceneId,
+  chosenImpact: S10TreeChoice
+): { isCorrect: boolean; explanation: string } {
+  const found = S10_OBSERVATION_SCENES.find((s) => s.id === sceneId);
+  if (!found) {
+    return { isCorrect: false, explanation: '' };
+  }
+  return {
+    isCorrect: found.expectedImpact === chosenImpact,
+    explanation: found.explanation,
+  };
+}
+
+export function isS10GameComplete(
+  answers: Partial<Record<S10SceneId, { isCorrect: boolean }>>
+): boolean {
+  return S10_OBSERVATION_SCENES.every((s) => answers[s.id]?.isCorrect === true);
+}
+
+
 
 

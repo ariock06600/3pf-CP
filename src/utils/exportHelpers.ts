@@ -14,6 +14,14 @@ import {
   LESSON_PLAN_S8,
   S8_WORKSHEET_SITUATIONS,
 } from '../data/session8Data';
+import {
+  LESSON_PLAN_S9,
+  S9_CHAIN_LINKS,
+} from '../data/session9Data';
+import {
+  LESSON_PLAN_S10,
+  S10_WORKSHEET_GESTURES,
+} from '../data/session10Data';
 
 export const A4_HEIGHT_MM = 297;
 export const A4_SAFE_MAX_BOTTOM_MM = 282;
@@ -27,6 +35,8 @@ export const WORKSHEET_A4_LAYOUT_BOUNDS = {
   seance6: { jeRetiensY: 228, jeRetiensH: 34 },
   seance7: { jeRetiensY: 228, jeRetiensH: 34 },
   seance8: { jeRetiensY: 228, jeRetiensH: 34 },
+  seance9: { jeRetiensY: 228, jeRetiensH: 34 },
+  seance10: { jeRetiensY: 228, jeRetiensH: 34 },
 } as const;
 
 export type ExportFormat = 'pdf' | 'png' | 'svg';
@@ -2157,5 +2167,503 @@ export function downloadLessonPlanS8Pdf(): string {
   doc.save(filename);
   return filename;
 }
+
+export function downloadWorksheetS9Pdf(): string {
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const margin = 15;
+  const pageWidth = 210;
+  const contentWidth = pageWidth - margin * 2;
+  const s9Layout = WORKSHEET_A4_LAYOUT_BOUNDS.seance9;
+
+  // Header box
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.4);
+  doc.roundedRect(margin, 12, contentWidth, 24, 3, 3, 'S');
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.setTextColor(71, 85, 105);
+  doc.text('CP · Vivre-ensemble (pHARe / EMC) · Séance 9', margin + 5, 19);
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.setTextColor(15, 23, 42);
+  doc.text('Prénom : ____________________________', margin + 5, 29);
+  doc.text('Date : _____________________', margin + 108, 29);
+
+  // Title
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(20);
+  doc.setTextColor(3, 105, 161);
+  doc.text('La chaîne des adultes', pageWidth / 2, 48, { align: 'center' });
+
+  // Exercise 1: Color / link the trusted adults chain links
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.setTextColor(15, 23, 42);
+  const ex1Title = doc.splitTextToSize(
+    '1. Je colorie et je relie les maillons des adultes de confiance de mon école :',
+    contentWidth
+  );
+  doc.text(ex1Title, margin, 58);
+
+  const colGap = 6;
+  const colW = (contentWidth - colGap) / 2;
+  const cardH = 18;
+  const rowGap = 5;
+  const gridStartY = 67;
+
+  // Subtle horizontal chain connector between left & right links on each row
+  doc.setDrawColor(125, 211, 252);
+  doc.setLineWidth(0.7);
+  doc.line(margin + colW, gridStartY + cardH / 2, margin + colW + colGap, gridStartY + cardH / 2);
+  doc.line(
+    margin + colW,
+    gridStartY + cardH + rowGap + cardH / 2,
+    margin + colW + colGap,
+    gridStartY + cardH + rowGap + cardH / 2
+  );
+
+  S9_CHAIN_LINKS.forEach((link, idx) => {
+    const col = idx % 2;
+    const row = Math.floor(idx / 2);
+    const cx = margin + col * (colW + colGap);
+    const cy = gridStartY + row * (cardH + rowGap);
+
+    doc.setDrawColor(56, 189, 248);
+    doc.setFillColor(248, 250, 252);
+    doc.setLineWidth(0.5);
+    doc.roundedRect(cx, cy, colW, cardH, 8, 8, 'FD');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.5);
+    doc.setTextColor(15, 23, 42);
+    doc.text(link.roleLabel, cx + 6, cy + 7.5);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.8);
+    doc.setTextColor(71, 85, 105);
+    doc.text(link.placeHint, cx + 6, cy + 13.5);
+
+    doc.setFillColor(255, 255, 255);
+    doc.setDrawColor(100, 116, 139);
+    doc.setLineWidth(0.45);
+    doc.circle(cx + colW - 8, cy + cardH / 2, 3.2, 'FD');
+  });
+
+  // Exercise 2: Fill in the blank sentence
+  let y = 120;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11.5);
+  doc.setTextColor(15, 23, 42);
+  doc.text('2. Je complète les phrases avec les mots :   chaîne   ·   confiance', margin, y);
+
+  y += 6.5;
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.4);
+  doc.roundedRect(margin, y, contentWidth, 22, 3, 3, 'S');
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(11.2);
+  doc.setTextColor(15, 23, 42);
+  doc.text('À l’école, les adultes forment une ______________________ pour m’aider.', margin + 6, y + 8.5);
+  doc.text('Je peux parler à un adulte de ______________________ quand j’ai un souci.', margin + 6, y + 17.5);
+
+  // Exercise 3: Wide CP writing lines
+  y += 33;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11.5);
+  doc.text('3. J’écris la phrase de la classe en m’appliquant :', margin, y);
+  y += 6;
+  doc.setFont('helvetica', 'italic');
+  doc.setFontSize(10.5);
+  doc.setTextColor(100, 116, 139);
+  doc.text('Modèle : Je parle à un adulte de l’école.', margin, y);
+  y += 5;
+  for (let lineIdx = 0; lineIdx < 2; lineIdx++) {
+    const lineY = y + lineIdx * 13;
+    doc.setDrawColor(148, 163, 184);
+    doc.setLineWidth(0.25);
+    doc.line(margin, lineY, margin + contentWidth, lineY);
+    doc.setDrawColor(2, 132, 199);
+    doc.setLineWidth(0.5);
+    doc.line(margin, lineY + 5.5, margin + contentWidth, lineY + 5.5);
+    doc.setDrawColor(148, 163, 184);
+    doc.setLineWidth(0.25);
+    doc.line(margin, lineY + 8.5, margin + contentWidth, lineY + 8.5);
+  }
+
+  // Je retiens box
+  const keepY = s9Layout.jeRetiensY;
+  doc.setFillColor(240, 249, 255);
+  doc.setDrawColor(14, 165, 233);
+  doc.setLineWidth(0.5);
+  doc.roundedRect(margin, keepY, contentWidth, s9Layout.jeRetiensH, 3, 3, 'FD');
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.setTextColor(3, 105, 161);
+  doc.text('Je retiens', margin + 6, keepY + 7.5);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10.2);
+  doc.setTextColor(15, 23, 42);
+  const keepLines = doc.splitTextToSize(
+    'À l’école, plusieurs adultes de confiance sont là pour m’écouter et me protéger : en classe, dans la cour, à la cantine et à la direction. Si l’un est occupé, je vais voir un autre maillon et j’en parle aussi à la maison.',
+    contentWidth - 12
+  );
+  doc.text(keepLines, margin + 6, keepY + 14.5);
+
+  const filename = buildDownloadFilename('trace-ecrite-cp-la-chaine-des-adultes', 'pdf');
+  doc.save(filename);
+  return filename;
+}
+
+export function downloadLessonPlanS9Pdf(): string {
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const margin = 15;
+  const pageWidth = 210;
+  const contentWidth = pageWidth - margin * 2;
+  let y = 16;
+
+  const ensureSpace = (needed: number) => {
+    if (y + needed > 282) {
+      doc.addPage();
+      y = 16;
+    }
+  };
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.setTextColor(71, 85, 105);
+  doc.text(`${LESSON_PLAN_S9.headerMeta} · Durée : ${LESSON_PLAN_S9.durationTotal}`, margin, y);
+  y += 7;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(16);
+  doc.setTextColor(15, 23, 42);
+  const titleLines = doc.splitTextToSize(LESSON_PLAN_S9.title, contentWidth);
+  doc.text(titleLines, margin, y);
+  y += titleLines.length * 7 + 3;
+
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.4);
+  doc.line(margin, y, margin + contentWidth, y);
+  y += 7;
+
+  const addBulletSection = (heading: string, items: string[]) => {
+    ensureSpace(22);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11.5);
+    doc.setTextColor(3, 105, 161);
+    doc.text(heading, margin, y);
+    y += 5.5;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.8);
+    doc.setTextColor(30, 41, 59);
+    items.forEach((item) => {
+      const wrapped = doc.splitTextToSize(`• ${item}`, contentWidth - 4);
+      ensureSpace(wrapped.length * 4.6 + 2);
+      doc.text(wrapped, margin + 2, y);
+      y += wrapped.length * 4.6 + 1.5;
+    });
+    y += 3;
+  };
+
+  addBulletSection('Objectifs pédagogiques', LESSON_PLAN_S9.objectives);
+  addBulletSection('Compétences visées (EMC / pHARe)', LESSON_PLAN_S9.competencies);
+  addBulletSection(
+    'Matériel de classe simple et économique',
+    LESSON_PLAN_S9.materials.map((m) => `${m.name} — ${m.detail}`)
+  );
+
+  ensureSpace(24);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11.5);
+  doc.setTextColor(3, 105, 161);
+  doc.text('Déroulé détaillé de la séance (45 min)', margin, y);
+  y += 6;
+
+  LESSON_PLAN_S9.phases.forEach((phase) => {
+    const teacherLines = doc.splitTextToSize(`Enseignant : ${phase.teacherActions}`, contentWidth - 8);
+    const studentLines = doc.splitTextToSize(`Élèves : ${phase.studentActions}`, contentWidth - 8);
+    const boxH = 11 + (teacherLines.length + studentLines.length) * 4.5 + 4;
+    ensureSpace(boxH + 4);
+
+    doc.setDrawColor(203, 213, 225);
+    doc.setFillColor(248, 250, 252);
+    doc.roundedRect(margin, y, contentWidth, boxH, 2, 2, 'FD');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.2);
+    doc.setTextColor(15, 23, 42);
+    doc.text(`${phase.stepNumber}. ${phase.title}`, margin + 4, y + 6);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(71, 85, 105);
+    doc.text(`${phase.duration} · ${phase.modality}`, margin + contentWidth - 4, y + 6, { align: 'right' });
+
+    doc.setFontSize(9.5);
+    doc.setTextColor(30, 41, 59);
+    doc.text(teacherLines, margin + 4, y + 12);
+    doc.text(studentLines, margin + 4, y + 12 + teacherLines.length * 4.5 + 1);
+
+    y += boxH + 4;
+  });
+
+  y += 2;
+  addBulletSection('Posture enseignante et points de vigilance', LESSON_PLAN_S9.postureAndVigilance);
+  addBulletSection('Prolongements en classe', LESSON_PLAN_S9.extensions);
+
+  const filename = buildDownloadFilename('fiche-pedagogique-cp-la-chaine-des-adultes', 'pdf');
+  doc.save(filename);
+  return filename;
+}
+
+export function downloadWorksheetS10Pdf(): string {
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const margin = 15;
+  const pageWidth = 210;
+  const contentWidth = pageWidth - margin * 2;
+  const s10Layout = WORKSHEET_A4_LAYOUT_BOUNDS.seance10;
+
+  // Header box
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.4);
+  doc.roundedRect(margin, 12, contentWidth, 24, 3, 3, 'S');
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.setTextColor(71, 85, 105);
+  doc.text('CP · Vivre-ensemble (pHARe / EMC) · Séance 10', margin + 5, 19);
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.setTextColor(15, 23, 42);
+  doc.text('Prénom : ____________________________', margin + 5, 29);
+  doc.text('Date : _____________________', margin + 108, 29);
+
+  // Title
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(20);
+  doc.setTextColor(3, 105, 161);
+  doc.text('Notre arbre de la gentillesse', pageWidth / 2, 48, { align: 'center' });
+
+  // Exercise 1: Circle or color kind gestures (aider, partager, inviter)
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.setTextColor(15, 23, 42);
+  const ex1Title = doc.splitTextToSize(
+    '1. J’entoure ou je colorie les gestes qui font grandir notre arbre de la gentillesse :',
+    contentWidth
+  );
+  doc.text(ex1Title, margin, 58);
+
+  const colGap = 6;
+  const colW = (contentWidth - colGap) / 2;
+  const cardH = 20;
+  const rowGap = 5;
+  const gridStartY = 67;
+
+  S10_WORKSHEET_GESTURES.forEach((item, idx) => {
+    const col = idx % 2;
+    const row = Math.floor(idx / 2);
+    const cx = margin + col * (colW + colGap);
+    const cy = gridStartY + row * (cardH + rowGap);
+
+    doc.setDrawColor(148, 163, 184);
+    doc.setFillColor(248, 250, 252);
+    doc.setLineWidth(0.45);
+    doc.roundedRect(cx, cy, colW, cardH, 3.5, 3.5, 'FD');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.8);
+    doc.setTextColor(15, 23, 42);
+    doc.text(item.label, cx + 5, cy + 7.5);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.8);
+    doc.setTextColor(71, 85, 105);
+    const detailLines = doc.splitTextToSize(item.detail, colW - 18);
+    doc.text(detailLines, cx + 5, cy + 13);
+
+    doc.setFillColor(255, 255, 255);
+    doc.setDrawColor(100, 116, 139);
+    doc.setLineWidth(0.45);
+    doc.circle(cx + colW - 7.5, cy + cardH / 2, 3.2, 'FD');
+  });
+
+  // Exercise 2: Fill in the blank sentence
+  let y = 123;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11.5);
+  doc.setTextColor(15, 23, 42);
+  doc.text('2. Je complète les phrases avec les mots :   gentil   ·   arbre', margin, y);
+
+  y += 6.5;
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.4);
+  doc.roundedRect(margin, y, contentWidth, 22, 3, 3, 'S');
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(11.2);
+  doc.setTextColor(15, 23, 42);
+  doc.text('Chaque jour, je peux faire un petit geste ______________________ .', margin + 6, y + 8.5);
+  doc.text('Ce geste aide à faire pousser l’______________________ de notre classe.', margin + 6, y + 17.5);
+
+  // Exercise 3: Wide CP writing lines
+  y += 32.5;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11.5);
+  doc.text('3. J’écris la phrase de la classe en m’appliquant :', margin, y);
+  y += 6;
+  doc.setFont('helvetica', 'italic');
+  doc.setFontSize(10.5);
+  doc.setTextColor(100, 116, 139);
+  doc.text('Modèle : Un geste gentil fait du bien à la classe.', margin, y);
+  y += 5;
+  for (let lineIdx = 0; lineIdx < 2; lineIdx++) {
+    const lineY = y + lineIdx * 13;
+    doc.setDrawColor(148, 163, 184);
+    doc.setLineWidth(0.25);
+    doc.line(margin, lineY, margin + contentWidth, lineY);
+    doc.setDrawColor(2, 132, 199);
+    doc.setLineWidth(0.5);
+    doc.line(margin, lineY + 5.5, margin + contentWidth, lineY + 5.5);
+    doc.setDrawColor(148, 163, 184);
+    doc.setLineWidth(0.25);
+    doc.line(margin, lineY + 8.5, margin + contentWidth, lineY + 8.5);
+  }
+
+  // Je retiens box
+  const keepY = s10Layout.jeRetiensY;
+  doc.setFillColor(240, 249, 255);
+  doc.setDrawColor(14, 165, 233);
+  doc.setLineWidth(0.5);
+  doc.roundedRect(margin, keepY, contentWidth, s10Layout.jeRetiensH, 3, 3, 'FD');
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.setTextColor(3, 105, 161);
+  doc.text('Je retiens', margin + 6, keepY + 7.5);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10.2);
+  doc.setTextColor(15, 23, 42);
+  const keepLines = doc.splitTextToSize(
+    'Ensemble, chaque petit geste qui aide, partage ou invite fait grandir notre arbre de la gentillesse. En respectant les émotions, les bulles et les différences, nous faisons de notre classe un endroit sûr et joyeux.',
+    contentWidth - 12
+  );
+  doc.text(keepLines, margin + 6, keepY + 14.5);
+
+  const filename = buildDownloadFilename('trace-ecrite-cp-notre-arbre-de-la-gentillesse', 'pdf');
+  doc.save(filename);
+  return filename;
+}
+
+export function downloadLessonPlanS10Pdf(): string {
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const margin = 15;
+  const pageWidth = 210;
+  const contentWidth = pageWidth - margin * 2;
+  let y = 16;
+
+  const ensureSpace = (needed: number) => {
+    if (y + needed > 282) {
+      doc.addPage();
+      y = 16;
+    }
+  };
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.setTextColor(71, 85, 105);
+  doc.text(`${LESSON_PLAN_S10.headerMeta} · Durée : ${LESSON_PLAN_S10.durationTotal}`, margin, y);
+  y += 7;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(16);
+  doc.setTextColor(15, 23, 42);
+  const titleLines = doc.splitTextToSize(LESSON_PLAN_S10.title, contentWidth);
+  doc.text(titleLines, margin, y);
+  y += titleLines.length * 7 + 3;
+
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.4);
+  doc.line(margin, y, margin + contentWidth, y);
+  y += 7;
+
+  const addBulletSection = (heading: string, items: string[]) => {
+    ensureSpace(22);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11.5);
+    doc.setTextColor(3, 105, 161);
+    doc.text(heading, margin, y);
+    y += 5.5;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.8);
+    doc.setTextColor(30, 41, 59);
+    items.forEach((item) => {
+      const wrapped = doc.splitTextToSize(`• ${item}`, contentWidth - 4);
+      ensureSpace(wrapped.length * 4.6 + 2);
+      doc.text(wrapped, margin + 2, y);
+      y += wrapped.length * 4.6 + 1.5;
+    });
+    y += 3;
+  };
+
+  addBulletSection('Objectifs pédagogiques', LESSON_PLAN_S10.objectives);
+  addBulletSection('Compétences visées (EMC / pHARe)', LESSON_PLAN_S10.competencies);
+  addBulletSection(
+    'Matériel de classe simple et économique',
+    LESSON_PLAN_S10.materials.map((m) => `${m.name} — ${m.detail}`)
+  );
+
+  ensureSpace(24);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11.5);
+  doc.setTextColor(3, 105, 161);
+  doc.text('Déroulé détaillé de la séance (45 min)', margin, y);
+  y += 6;
+
+  LESSON_PLAN_S10.phases.forEach((phase) => {
+    const teacherLines = doc.splitTextToSize(`Enseignant : ${phase.teacherActions}`, contentWidth - 8);
+    const studentLines = doc.splitTextToSize(`Élèves : ${phase.studentActions}`, contentWidth - 8);
+    const boxH = 11 + (teacherLines.length + studentLines.length) * 4.5 + 4;
+    ensureSpace(boxH + 4);
+
+    doc.setDrawColor(203, 213, 225);
+    doc.setFillColor(248, 250, 252);
+    doc.roundedRect(margin, y, contentWidth, boxH, 2, 2, 'FD');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.2);
+    doc.setTextColor(15, 23, 42);
+    doc.text(`${phase.stepNumber}. ${phase.title}`, margin + 4, y + 6);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(71, 85, 105);
+    doc.text(`${phase.duration} · ${phase.modality}`, margin + contentWidth - 4, y + 6, { align: 'right' });
+
+    doc.setFontSize(9.5);
+    doc.setTextColor(30, 41, 59);
+    doc.text(teacherLines, margin + 4, y + 12);
+    doc.text(studentLines, margin + 4, y + 12 + teacherLines.length * 4.5 + 1);
+
+    y += boxH + 4;
+  });
+
+  y += 2;
+  addBulletSection('Posture enseignante et points de vigilance', LESSON_PLAN_S10.postureAndVigilance);
+  addBulletSection('Prolongements en classe', LESSON_PLAN_S10.extensions);
+
+  const filename = buildDownloadFilename('fiche-pedagogique-cp-notre-arbre-de-la-gentillesse', 'pdf');
+  doc.save(filename);
+  return filename;
+}
+
+
 
 

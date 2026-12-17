@@ -8,6 +8,8 @@ import s5AccueilImg from '../assets/images/s5_accueil_cp_1797415829085.jpg';
 import s6AccueilImg from '../assets/images/s6_accueil_cp_1797417430521.jpg';
 import s7AccueilImg from '../assets/images/s7_accueil_cp_1797417861008.jpg';
 import s8AccueilImg from '../assets/images/s8_accueil_cp_1797418467760.jpg';
+import s9AccueilImg from '../assets/images/s9_accueil_cp_1797499627363.jpg';
+import s10AccueilImg from '../assets/images/s10_accueil_cp_1797500214014.jpg';
 
 export type SessionId =
   | 'seance1'
@@ -17,7 +19,9 @@ export type SessionId =
   | 'seance5'
   | 'seance6'
   | 'seance7'
-  | 'seance8';
+  | 'seance8'
+  | 'seance9'
+  | 'seance10';
 export type ResourceId = 'diaporama' | 'fiche' | 'trace' | 'dessin';
 
 interface LandingViewProps {
@@ -147,6 +151,34 @@ const SESSION_CARDS: SessionCardConfig[] = [
     imageSrc: s8AccueilImg,
     imageAlt: 'Enfant parlant sereinement à une enseignante bienveillante dans la classe pour la Séance 8 CP',
     ctaLabel: 'Ouvrir la Séance 8',
+  },
+  {
+    id: 'seance9',
+    meta: 'Séance 9 · CP · 45 min · 4 supports inclus',
+    title: 'La chaîne des adultes',
+    subtitle: 'Identifier tous les adultes de confiance dans l’école.',
+    focusPoints: [
+      'Connaître tous les adultes ressources : classe, cour, cantine, direction et soin.',
+      'Comprendre que chaque adulte est un maillon relié aux autres si l’un est occupé.',
+      'Oser demander de l’aide à l’école avec des phrases simples et en parler à la maison.',
+    ],
+    imageSrc: s9AccueilImg,
+    imageAlt: 'École lumineuse entourée d’une chaîne bienveillante d’adultes et d’enfants pour la Séance 9 CP',
+    ctaLabel: 'Ouvrir la Séance 9',
+  },
+  {
+    id: 'seance10',
+    meta: 'Séance 10 · CP · 45 min · 4 supports inclus',
+    title: 'Notre arbre de la gentillesse',
+    subtitle: 'Créer une affiche collective des gestes qui font du bien à la classe.',
+    focusPoints: [
+      'Identifier des gestes simples en classe et dans la cour (aider, partager, écouter, inviter).',
+      'Fabriquer l’affiche collective de l’arbre de la gentillesse avec une feuille par élève.',
+      'Synthétiser tout le parcours CP (émotions, bulle, Stop, adultes de confiance) pour toute l’année.',
+    ],
+    imageSrc: s10AccueilImg,
+    imageAlt: 'Grand arbre feuillu rempli de feuilles colorées et de cœurs entouré d’élèves de CP pour la Séance 10',
+    ctaLabel: 'Ouvrir la Séance 10',
   },
 ];
 

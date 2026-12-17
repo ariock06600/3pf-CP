@@ -33,6 +33,14 @@ import { SlideshowS8View } from './components/SlideshowS8View';
 import { LessonPlanS8View } from './components/LessonPlanS8View';
 import { WorksheetS8View } from './components/WorksheetS8View';
 import { ColoringS8View } from './components/ColoringS8View';
+import { SlideshowS9View } from './components/SlideshowS9View';
+import { LessonPlanS9View } from './components/LessonPlanS9View';
+import { WorksheetS9View } from './components/WorksheetS9View';
+import { ColoringS9View } from './components/ColoringS9View';
+import { SlideshowS10View } from './components/SlideshowS10View';
+import { LessonPlanS10View } from './components/LessonPlanS10View';
+import { WorksheetS10View } from './components/WorksheetS10View';
+import { ColoringS10View } from './components/ColoringS10View';
 
 type AppPage = 'landing' | SessionId;
 
@@ -98,6 +106,14 @@ const SESSION_HEADERS: Record<SessionId, { meta: string; title: string }> = {
     meta: 'CP · Programme pHARe / EMC · Séance 8 : Distinguer la délation (pour embêter) de l’alerte (pour protéger)',
     title: 'Séance 8 — Rapporter ou demander de l’aide ?',
   },
+  seance9: {
+    meta: 'CP · Programme pHARe / EMC · Séance 9 : Identifier tous les adultes de confiance dans l’école',
+    title: 'Séance 9 — La chaîne des adultes',
+  },
+  seance10: {
+    meta: 'CP · Programme pHARe / EMC · Séance 10 : Créer une affiche collective des gestes qui font du bien à la classe',
+    title: 'Séance 10 — Notre arbre de la gentillesse',
+  },
 };
 
 export default function App() {
@@ -112,7 +128,7 @@ export default function App() {
 
   const handleHeaderAction = () => {
     if (activePage === 'landing') {
-      openSession('seance8', 'diaporama');
+      openSession('seance10', 'diaporama');
     } else if (activeResource === 'diaporama') {
       setActiveResource('fiche');
     } else {
@@ -124,7 +140,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
       {/* 3-zone Top Bar (hidden on print) */}
       <header className="no-print border-b border-slate-200 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => setActivePage('landing')}
@@ -135,7 +151,7 @@ export default function App() {
 
           <nav
             aria-label="Navigation entre les séances"
-            className="hidden lg:flex items-center gap-3 xl:gap-4 text-xs xl:text-sm font-medium"
+            className="hidden xl:flex items-center gap-2.5 text-[13px] font-medium"
           >
             <button
               type="button"
@@ -236,6 +252,28 @@ export default function App() {
             >
               Séance 8
             </button>
+            <button
+              type="button"
+              onClick={() => openSession('seance9', 'diaporama')}
+              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activePage === 'seance9'
+                  ? 'border-sky-600 text-sky-700 font-semibold'
+                  : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
+              }`}
+            >
+              Séance 9
+            </button>
+            <button
+              type="button"
+              onClick={() => openSession('seance10', 'diaporama')}
+              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activePage === 'seance10'
+                  ? 'border-sky-600 text-sky-700 font-semibold'
+                  : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
+              }`}
+            >
+              Séance 10
+            </button>
           </nav>
 
           <div className="flex items-center shrink-0">
@@ -247,7 +285,7 @@ export default function App() {
               {activePage === 'landing' ? (
                 <>
                   <Presentation className="w-4 h-4" />
-                  <span>Ouvrir Séance 8</span>
+                  <span>Ouvrir Séance 10</span>
                 </>
               ) : activeResource === 'diaporama' ? (
                 <>
@@ -282,7 +320,7 @@ export default function App() {
                   Toutes les séances
                 </button>
 
-                <div className="flex flex-wrap items-center gap-2 lg:hidden">
+                <div className="flex flex-wrap items-center gap-2 xl:hidden">
                   <button
                     type="button"
                     onClick={() => openSession('seance1', activeResource)}
@@ -370,6 +408,28 @@ export default function App() {
                     }`}
                   >
                     Séance 8
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openSession('seance9', activeResource)}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-lg border cursor-pointer whitespace-nowrap ${
+                      activePage === 'seance9'
+                        ? 'bg-sky-600 text-white border-sky-600'
+                        : 'bg-white text-slate-700 border-slate-200'
+                    }`}
+                  >
+                    Séance 9
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openSession('seance10', activeResource)}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-lg border cursor-pointer whitespace-nowrap ${
+                      activePage === 'seance10'
+                        ? 'bg-sky-600 text-white border-sky-600'
+                        : 'bg-white text-slate-700 border-slate-200'
+                    }`}
+                  >
+                    Séance 10
                   </button>
                 </div>
               </div>
@@ -490,13 +550,31 @@ export default function App() {
                 {activeResource === 'dessin' && <ColoringS8View />}
               </>
             )}
+
+            {activePage === 'seance9' && (
+              <>
+                {activeResource === 'diaporama' && <SlideshowS9View />}
+                {activeResource === 'fiche' && <LessonPlanS9View />}
+                {activeResource === 'trace' && <WorksheetS9View />}
+                {activeResource === 'dessin' && <ColoringS9View />}
+              </>
+            )}
+
+            {activePage === 'seance10' && (
+              <>
+                {activeResource === 'diaporama' && <SlideshowS10View />}
+                {activeResource === 'fiche' && <LessonPlanS10View />}
+                {activeResource === 'trace' && <WorksheetS10View />}
+                {activeResource === 'dessin' && <ColoringS10View />}
+              </>
+            )}
           </>
         )}
       </main>
 
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Parcours CP · Prévention pHARe / EMC · Séances 1 à 8</span>
+          <span>Parcours CP · Prévention pHARe / EMC · Séances 1 à 10</span>
           <span>Supports téléchargeables au format A4</span>
         </div>
       </footer>
