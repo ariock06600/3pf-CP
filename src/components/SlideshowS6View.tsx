@@ -230,13 +230,13 @@ export const SlideshowS6View: React.FC = () => {
 
     // Standard content slides (2, 3, 4, 5, 6, 8, 9)
     const contentVisualMap: Partial<Record<typeof currentSlide.kind, S6VisualScene>> = {
-      same_and_different: 'accueil',
+      same_and_different: 'diapo2',
       different_tastes: 'gouts',
       visible_invisible: 'lunettes_course',
       why_mocking: 'moquerie',
-      effect_of_mocking: 'moquerie',
+      effect_of_mocking: 'diapo6',
       discover_from_others: 'gouter',
-      respect_rule: 'accueil',
+      respect_rule: 'diapo9',
     };
     const visualScene: S6VisualScene = contentVisualMap[currentSlide.kind] || 'accueil';
     const isMockeryTone =

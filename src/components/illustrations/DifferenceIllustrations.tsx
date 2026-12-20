@@ -4,9 +4,20 @@ import s6GoutsImg from '../../assets/images/s6_gouts_differents_cp_1797417431477
 import s6MoquerieImg from '../../assets/images/s6_moquerie_triste_cp_1797417431922.jpg';
 import s6AmisGouterImg from '../../assets/images/s6_amis_gouter_cp_1797417431904.jpg';
 import s6LunettesCourseImg from '../../assets/images/s6_lunettes_course_cp_1797417433632.jpg';
+import s6Diapo2Img from '../../assets/images/CP_S6_diapo_2_a6b3522e.jpg';
+import s6Diapo6Img from '../../assets/images/CP_S6_diapo_6_2cc84be1.jpg';
+import s6Diapo9Img from '../../assets/images/CP_S6_diapo_9_1efdadd9.jpg';
 import { S6TasteId } from '../../data/session6Data';
 
-export type S6VisualScene = 'accueil' | 'gouts' | 'moquerie' | 'gouter' | 'lunettes_course';
+export type S6VisualScene =
+  | 'accueil'
+  | 'gouts'
+  | 'moquerie'
+  | 'gouter'
+  | 'lunettes_course'
+  | 'diapo2'
+  | 'diapo6'
+  | 'diapo9';
 
 const S6_IMAGE_MAP: Record<S6VisualScene, { src: string; alt: string }> = {
   accueil: {
@@ -28,6 +39,18 @@ const S6_IMAGE_MAP: Record<S6VisualScene, { src: string; alt: string }> = {
   lunettes_course: {
     src: s6LunettesCourseImg,
     alt: 'Élève portant des lunettes courant joyeusement et vite sous les encouragements de son amie',
+  },
+  diapo2: {
+    src: s6Diapo2Img,
+    alt: 'Pareils et différents — Tous uniques, tous égaux dans la même classe',
+  },
+  diapo6: {
+    src: s6Diapo6Img,
+    alt: 'Se moquer fait reculer — Quand on rit d’une différence, l’autre n’ose plus participer (peine cachée, oser protéger)',
+  },
+  diapo9: {
+    src: s6Diapo9Img,
+    alt: 'La règle d’or du respect — On découvre les autres avec curiosité, jamais avec moquerie (écouter, rester amis)',
   },
 };
 

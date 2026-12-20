@@ -133,12 +133,14 @@ export const SlideshowS5View: React.FC = () => {
             )}
           </div>
           <div className="lg:col-span-6 flex justify-center">
-            {currentSlide.kind === 'why_stop' || currentSlide.kind === 'firm_without_hitting' ? (
+            {currentSlide.kind === 'why_stop' ? (
               <S5StorybookImage scene="voix_ferme" className="w-full max-w-lg aspect-[4/3]" />
+            ) : currentSlide.kind === 'firm_without_hitting' ? (
+              <S5StorybookImage scene="diapo3" className="w-full max-w-lg aspect-[4/3]" />
             ) : currentSlide.kind === 'whisper_vs_firm' ? (
-              <S5StorybookImage scene="accueil" className="w-full max-w-lg aspect-[4/3]" />
+              <S5StorybookImage scene="diapo5" className="w-full max-w-lg aspect-[4/3]" />
             ) : (
-              <S5StorybookImage scene="ecoute" className="w-full max-w-lg aspect-[4/3]" />
+              <S5StorybookImage scene="diapo6" className="w-full max-w-lg aspect-[4/3]" />
             )}
           </div>
         </div>

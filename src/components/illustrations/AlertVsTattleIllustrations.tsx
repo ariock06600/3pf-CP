@@ -4,13 +4,21 @@ import s8ProtegerGenouImg from '../../assets/images/s8_proteger_genou_cp_1797418
 import s8PoussePleureImg from '../../assets/images/s8_pousse_pleure_cp_1797418471086.jpg';
 import s8CrayonOublieImg from '../../assets/images/s8_crayon_oublie_cp_1797418468660.jpg';
 import s8AdulteEcouteImg from '../../assets/images/s8_adulte_ecoute_cp_1797418470729.jpg';
+import s8Diapo2Img from '../../assets/images/CP_S8_diapo_2_87822344.jpg';
+import s8Diapo5Img from '../../assets/images/CP_S8_diapo_5_fd9a82f8.jpg';
+import s8Diapo9Img from '../../assets/images/CP_S8_diapo_9_7f791c50.jpg';
+import s8Diapo10Img from '../../assets/images/CP_S8_diapo_10_51364b95.jpg';
 
 export type S8VisualScene =
   | 'accueil'
   | 'proteger_genou'
   | 'pousse_pleure'
   | 'crayon_oublie'
-  | 'adulte_ecoute';
+  | 'adulte_ecoute'
+  | 'diapo2'
+  | 'diapo5'
+  | 'diapo9'
+  | 'diapo10';
 
 const S8_IMAGE_MAP: Record<S8VisualScene, { src: string; alt: string }> = {
   accueil: {
@@ -32,6 +40,22 @@ const S8_IMAGE_MAP: Record<S8VisualScene, { src: string; alt: string }> = {
   adulte_ecoute: {
     src: s8AdulteEcouteImg,
     alt: 'Adulte de l’école écoutant avec attention et calme une élève qui lui explique la situation dans le couloir',
+  },
+  diapo2: {
+    src: s8Diapo2Img,
+    alt: 'Protéger ≠ rapporter — Dire pour aider un ami en danger, c’est du courage (aider, protéger)',
+  },
+  diapo5: {
+    src: s8Diapo5Img,
+    alt: 'La question magique — Quelqu’un a mal ? Est-ce grave ?',
+  },
+  diapo9: {
+    src: s8Diapo9Img,
+    alt: 'Ce que fait l’adulte — Il écoute calmement, vérifie et met tout le monde en sécurité',
+  },
+  diapo10: {
+    src: s8Diapo10Img,
+    alt: 'Parler pour protéger quelqu’un, ce n’est jamais rapporter : c’est prendre soin',
   },
 };
 

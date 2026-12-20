@@ -225,7 +225,7 @@ export const SlideshowS8View: React.FC = () => {
             </div>
           </div>
           <div className="lg:col-span-6 flex justify-center">
-            <S8StorybookImage scene="accueil" className="w-full max-w-lg aspect-[4/3]" />
+            <S8StorybookImage scene="diapo10" className="w-full max-w-lg aspect-[4/3]" />
           </div>
         </div>
       );
@@ -233,13 +233,13 @@ export const SlideshowS8View: React.FC = () => {
 
     // Standard content slides (2, 3, 4, 5, 7, 8, 9)
     const contentVisualMap: Partial<Record<typeof currentSlide.kind, S8VisualScene>> = {
-      not_snitching: 'accueil',
+      not_snitching: 'diapo2',
       tattle_to_annoy: 'crayon_oublie',
       alert_to_protect: 'proteger_genou',
-      magic_question: 'adulte_ecoute',
+      magic_question: 'diapo5',
       fear_of_snitch: 'accueil',
       how_to_explain: 'adulte_ecoute',
-      adult_response: 'adulte_ecoute',
+      adult_response: 'diapo9',
     };
     const visualScene: S8VisualScene = contentVisualMap[currentSlide.kind] || 'accueil';
     const isCautionTone = currentSlide.kind === 'tattle_to_annoy';

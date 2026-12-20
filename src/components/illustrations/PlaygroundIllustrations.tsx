@@ -4,13 +4,21 @@ import s7SeulCourImg from '../../assets/images/s7_seul_cour_cp_1797417860223.jpg
 import s7InvitationRondeImg from '../../assets/images/s7_invitation_ronde_cp_1797417859042.jpg';
 import s7GroupeEcartImg from '../../assets/images/s7_groupe_ecart_cp_1797417861690.jpg';
 import s7AideAdulteImg from '../../assets/images/s7_aide_adulte_cour_cp_1797417861942.jpg';
+import s7Diapo4Img from '../../assets/images/CP_S7_diapo_4_5804c275.jpg';
+import s7Diapo5Img from '../../assets/images/CP_S7_diapo_5_0f98b383.jpg';
+import s7Diapo6Img from '../../assets/images/CP_S7_diapo_6_4232c274.jpg';
+import s7Diapo10Img from '../../assets/images/CP_S7_diapo_10_5cbb4bdd.jpg';
 
 export type S7VisualScene =
   | 'accueil'
   | 'seul_cour'
   | 'invitation_ronde'
   | 'groupe_ecart'
-  | 'aide_adulte';
+  | 'aide_adulte'
+  | 'diapo4'
+  | 'diapo5'
+  | 'diapo6'
+  | 'diapo10';
 
 const S7_IMAGE_MAP: Record<S7VisualScene, { src: string; alt: string }> = {
   accueil: {
@@ -32,6 +40,22 @@ const S7_IMAGE_MAP: Record<S7VisualScene, { src: string; alt: string }> = {
   aide_adulte: {
     src: s7AideAdulteImg,
     alt: 'Élève venant prévenir une enseignante bienveillante dans la cour en lui montrant un camarade resté isolé',
+  },
+  diapo4: {
+    src: s7Diapo4Img,
+    alt: 'Repérer un camarade isolé — Un regard attentif suffit pour remarquer celui qui reste à l’écart',
+  },
+  diapo5: {
+    src: s7Diapo5Img,
+    alt: 'Des mots simples pour inviter — Sourire et inviter un camarade à jouer',
+  },
+  diapo6: {
+    src: s7Diapo6Img,
+    alt: 'Si l’autre dit « non merci » — On respecte son besoin de calme et on garde la porte ouverte',
+  },
+  diapo10: {
+    src: s7Diapo10Img,
+    alt: 'Personne ne reste seul sur le banc : un geste simple ouvre la ronde',
   },
 };
 

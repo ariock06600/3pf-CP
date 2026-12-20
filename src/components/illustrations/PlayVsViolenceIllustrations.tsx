@@ -4,6 +4,9 @@ import s3SuperherosImg from '../../assets/images/s3_superheros_cp_1797414348824.
 import s3IndicesDerapeImg from '../../assets/images/s3_indices_derape_cp_1797414347618.jpg';
 import s3DireStopImg from '../../assets/images/s3_dire_stop_cp_1797414350434.jpg';
 import s3CrochePiedImg from '../../assets/images/s3_croche_pied_cp_1797416526584.jpg';
+import s3Diapo4Img from '../../assets/images/CP_S3_diapo_4_ada15817.jpg';
+import s3Diapo6Img from '../../assets/images/CP_S3_diapo_6_933b4c53.jpg';
+import s3Diapo9Img from '../../assets/images/CP_S3_diapo_9_5e80de90.jpg';
 import { S3SceneId } from '../../data/session3Data';
 
 export type S3VisualKey =
@@ -11,7 +14,10 @@ export type S3VisualKey =
   | 'superheros'
   | 'indices_derape'
   | 'dire_stop'
-  | 'croche_pied';
+  | 'croche_pied'
+  | 'diapo4'
+  | 'diapo6'
+  | 'diapo9';
 
 const S3_STORYBOOK_ASSETS: Record<S3VisualKey, { src: string; alt: string }> = {
   accueil: {
@@ -33,6 +39,18 @@ const S3_STORYBOOK_ASSETS: Record<S3VisualKey, { src: string; alt: string }> = {
   croche_pied: {
     src: s3CrochePiedImg,
     alt: 'Un élève assis par terre après un croche-pied se tient le genou avec tristesse',
+  },
+  diapo4: {
+    src: s3Diapo4Img,
+    alt: 'Enfants joyeux qui jouent ensemble dans la cour de récréation sous le regard bienveillant d’une adulte',
+  },
+  diapo6: {
+    src: s3Diapo6Img,
+    alt: 'Un élève triste assis sur un banc consolé par une camarade et une amie qui lui tend un dessin',
+  },
+  diapo9: {
+    src: s3Diapo9Img,
+    alt: 'Une élève tend la main ouverte pour arrêter un jeu tandis qu’un camarade s’arrête devant elle sous le regard d’une adulte bienveillante',
   },
 };
 

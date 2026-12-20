@@ -5,6 +5,8 @@ import bulleProtegerImg from '../../assets/images/bulle_proteger_cp_179741401182
 import bulleRespecterImg from '../../assets/images/bulle_respecter_cp_1797414012514.jpg';
 import bulleMomentsImg from '../../assets/images/s2_bulle_moments_cp_1797416526217.jpg';
 import bulleInconfortImg from '../../assets/images/s2_bulle_inconfort_cp_1797416526775.jpg';
+import s2Diapo2Img from '../../assets/images/CP_S2_diapo_2_8863b7b3.jpg';
+import s2Diapo6Img from '../../assets/images/CP_S2_diapo_6_8f3f1e6d.jpg';
 import { BubbleSceneId } from '../../data/session2Data';
 
 export type BubbleVisualKey =
@@ -13,7 +15,9 @@ export type BubbleVisualKey =
   | 'proteger'
   | 'respecter'
   | 'moments'
-  | 'inconfort';
+  | 'inconfort'
+  | 'diapo2'
+  | 'diapo6';
 
 const BUBBLE_STORYBOOK_ASSETS: Record<BubbleVisualKey, { src: string; alt: string }> = {
   accueil: {
@@ -39,6 +43,14 @@ const BUBBLE_STORYBOOK_ASSETS: Record<BubbleVisualKey, { src: string; alt: strin
   inconfort: {
     src: bulleInconfortImg,
     alt: 'Une élève dans le couloir recule doucement car un camarade s’approche trop près de sa bulle',
+  },
+  diapo2: {
+    src: s2Diapo2Img,
+    alt: 'Enfants dans la cour d’école entourés chacun d’une bulle transparente qui protège leur espace personnel',
+  },
+  diapo6: {
+    src: s2Diapo6Img,
+    alt: 'Deux enfants souriants accroupis dans la cour avec un ballon, tandis que des camarades jouent paisiblement à la corde à sauter et à la marelle',
   },
 };
 

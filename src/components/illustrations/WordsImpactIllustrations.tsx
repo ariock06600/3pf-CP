@@ -3,9 +3,21 @@ import s4AccueilImg from '../../assets/images/s4_accueil_cp_1797415473326.jpg';
 import s4CaressentImg from '../../assets/images/s4_mots_caressent_cp_1797415474425.jpg';
 import s4PiquentImg from '../../assets/images/s4_mots_piquent_cp_1797415476175.jpg';
 import s4AideImg from '../../assets/images/s4_demander_aide_cp_1797415473993.jpg';
+import s4Diapo2Img from '../../assets/images/CP_S4_diapo_2_f7363713.jpg';
+import s4Diapo4Img from '../../assets/images/CP_S4_diapo_4_40e2d559.jpg';
+import s4Diapo6Img from '../../assets/images/CP_S4_diapo_6_cc89d78d.jpg';
+import s4Diapo8Img from '../../assets/images/CP_S4_diapo_8_2b6c3ecc.jpg';
 import { S4BubbleId } from '../../data/session4Data';
 
-export type S4VisualKey = 'accueil' | 'caressent' | 'piquent' | 'aide';
+export type S4VisualKey =
+  | 'accueil'
+  | 'caressent'
+  | 'piquent'
+  | 'aide'
+  | 'diapo2'
+  | 'diapo4'
+  | 'diapo6'
+  | 'diapo8';
 
 const S4_STORYBOOK_ASSETS: Record<S4VisualKey, { src: string; alt: string }> = {
   accueil: {
@@ -23,6 +35,22 @@ const S4_STORYBOOK_ASSETS: Record<S4VisualKey, { src: string; alt: string }> = {
   aide: {
     src: s4AideImg,
     alt: 'Une élève parle calmement à une adulte bienveillante dans la cour de récréation',
+  },
+  diapo2: {
+    src: s4Diapo2Img,
+    alt: 'En classe, deux élèves souriants partagent et se prêtent un crayon de couleur avec bienveillance',
+  },
+  diapo4: {
+    src: s4Diapo4Img,
+    alt: 'Dans le cœur : la douceur — enfants qui échangent des mots gentils (Tu viens ?, Bravo !, Merci) dans la cour',
+  },
+  diapo6: {
+    src: s4Diapo6Img,
+    alt: 'Un mot qui pique fait mal — élève triste sur un banc consolé avec douceur par une camarade',
+  },
+  diapo8: {
+    src: s4Diapo8Img,
+    alt: 'Des mots qui restent longtemps — élève pensif sur un banc avec un camarade bienveillant et les repères En parler et Être consolé',
   },
 };
 

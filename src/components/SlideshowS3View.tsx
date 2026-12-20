@@ -105,8 +105,8 @@ export const SlideshowS3View: React.FC = () => {
       currentSlide.kind === 'when_it_hurts' ||
       currentSlide.kind === 'when_crossed_limit'
     ) {
-      const visualKey =
-        currentSlide.kind === 'when_it_hurts' ? 'dire_stop' : 'indices_derape';
+      const isDiapo9 = currentSlide.kind === 'when_crossed_limit';
+      const visualKey = isDiapo9 ? 'diapo9' : 'dire_stop';
       return (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-5">
@@ -128,7 +128,10 @@ export const SlideshowS3View: React.FC = () => {
             )}
           </div>
           <div className="lg:col-span-6 flex justify-center">
-            <S3StorybookImage scene={visualKey} className="w-full max-w-lg aspect-[4/3]" />
+            <S3StorybookImage
+              scene={visualKey}
+              className={`w-full max-w-lg ${isDiapo9 ? 'aspect-video' : 'aspect-[4/3]'}`}
+            />
           </div>
         </div>
       );
@@ -151,7 +154,7 @@ export const SlideshowS3View: React.FC = () => {
             </ul>
           </div>
           <div className="lg:col-span-6 flex justify-center">
-            <S3StorybookImage scene="accueil" className="w-full max-w-lg aspect-[4/3]" />
+            <S3StorybookImage scene="diapo4" className="w-full max-w-lg aspect-video" />
           </div>
         </div>
       );
@@ -185,6 +188,8 @@ export const SlideshowS3View: React.FC = () => {
           <div className="lg:col-span-6 flex justify-center">
             {currentSlide.kind === 'slip_clues' ? (
               <S3StorybookImage scene="indices_derape" className="w-full max-w-lg aspect-[4/3]" />
+            ) : currentSlide.kind === 'excuse_check' ? (
+              <S3StorybookImage scene="diapo6" className="w-full max-w-lg aspect-video" />
             ) : (
               <S3StorybookImage scene="croche_pied" className="w-full max-w-lg aspect-[4/3]" />
             )}

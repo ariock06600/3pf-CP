@@ -225,7 +225,7 @@ export const SlideshowS7View: React.FC = () => {
             </div>
           </div>
           <div className="lg:col-span-6 flex justify-center">
-            <S7StorybookImage scene="accueil" className="w-full max-w-lg aspect-[4/3]" />
+            <S7StorybookImage scene="diapo10" className="w-full max-w-lg aspect-[4/3]" />
           </div>
         </div>
       );
@@ -235,9 +235,9 @@ export const SlideshowS7View: React.FC = () => {
     const contentVisualMap: Partial<Record<typeof currentSlide.kind, S7VisualScene>> = {
       lonely_feelings: 'seul_cour',
       choice_vs_excluded: 'seul_cour',
-      how_to_spot: 'seul_cour',
-      how_to_invite: 'accueil',
-      respect_if_no: 'invitation_ronde',
+      how_to_spot: 'diapo4',
+      how_to_invite: 'diapo5',
+      respect_if_no: 'diapo6',
       make_room: 'invitation_ronde',
       ask_adult: 'aide_adulte',
     };

@@ -75,7 +75,8 @@ export const SlideshowS2View: React.FC = () => {
 
   const renderSlideVisual = () => {
     if (currentSlide.kind === 'intro' || currentSlide.kind === 'concept') {
-      const visualKey = currentSlide.kind === 'intro' ? 'accueil' : 'espaces';
+      const visualKey = currentSlide.kind === 'intro' ? 'accueil' : 'diapo2';
+      const aspectClass = currentSlide.kind === 'concept' ? 'aspect-video' : 'aspect-[4/3]';
       return (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-5">
@@ -95,7 +96,7 @@ export const SlideshowS2View: React.FC = () => {
             </div>
           </div>
           <div className="lg:col-span-6 flex justify-center">
-            <BubbleStorybookImage scene={visualKey} className="w-full max-w-lg aspect-[4/3]" />
+            <BubbleStorybookImage scene={visualKey} className={`w-full max-w-lg ${aspectClass}`} />
           </div>
         </div>
       );
@@ -165,6 +166,7 @@ export const SlideshowS2View: React.FC = () => {
     }
 
     if (currentSlide.kind === 'discomfort_signal' || currentSlide.kind === 'game_or_push') {
+      const isDiapo6 = currentSlide.kind === 'game_or_push';
       return (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-5">
@@ -186,7 +188,10 @@ export const SlideshowS2View: React.FC = () => {
             )}
           </div>
           <div className="lg:col-span-6 flex justify-center">
-            <BubbleStorybookImage scene="inconfort" className="w-full max-w-lg aspect-[4/3]" />
+            <BubbleStorybookImage
+              scene={isDiapo6 ? 'diapo6' : 'inconfort'}
+              className={`w-full max-w-lg ${isDiapo6 ? 'aspect-video' : 'aspect-[4/3]'}`}
+            />
           </div>
         </div>
       );

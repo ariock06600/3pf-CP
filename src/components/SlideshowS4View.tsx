@@ -136,7 +136,7 @@ export const SlideshowS4View: React.FC = () => {
       currentSlide.kind === 'power_of_words' ||
       currentSlide.kind === 'caressing_feeling'
     ) {
-      const mode = currentSlide.kind === 'power_of_words' ? 'power' : 'caresse';
+      const visualKey = currentSlide.kind === 'power_of_words' ? 'diapo2' : 'diapo4';
       return (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-5">
@@ -159,7 +159,7 @@ export const SlideshowS4View: React.FC = () => {
           </div>
           <div className="lg:col-span-6 flex justify-center">
             <S4StorybookImage
-              scene={mode === 'power' ? 'accueil' : 'caressent'}
+              scene={visualKey}
               className="w-full max-w-lg aspect-[4/3]"
             />
           </div>
@@ -172,6 +172,12 @@ export const SlideshowS4View: React.FC = () => {
       currentSlide.kind === 'prickly_feeling' ||
       currentSlide.kind === 'words_stay_head'
     ) {
+      const visualKey =
+        currentSlide.kind === 'prickly_feeling'
+          ? 'diapo6'
+          : currentSlide.kind === 'words_stay_head'
+            ? 'diapo8'
+            : 'piquent';
       return (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-5">
@@ -193,7 +199,7 @@ export const SlideshowS4View: React.FC = () => {
             )}
           </div>
           <div className="lg:col-span-6 flex justify-center">
-            <S4StorybookImage scene="piquent" className="w-full max-w-lg aspect-[4/3]" />
+            <S4StorybookImage scene={visualKey} className="w-full max-w-lg aspect-[4/3]" />
           </div>
         </div>
       );

@@ -4,9 +4,20 @@ import s5PostureImg from '../../assets/images/s5_posture_cp_1797415829371.jpg';
 import s5EcouteImg from '../../assets/images/s5_ecoute_stop_cp_1797415829469.jpg';
 import s5AdulteImg from '../../assets/images/s5_adulte_cp_1797415830935.jpg';
 import s5VoixFermeImg from '../../assets/images/s5_voix_ferme_cp_1797416527322.jpg';
+import s5Diapo3Img from '../../assets/images/CP_S5_diapo_3_9a90d9e6.jpg';
+import s5Diapo5Img from '../../assets/images/CP_S5_diapo_5_906ef10d.jpg';
+import s5Diapo6Img from '../../assets/images/CP_S5_Diapo_6_55c3de48.jpg';
 import { S5PostureSceneId } from '../../data/session5Data';
 
-export type S5VisualKey = 'accueil' | 'posture' | 'ecoute' | 'adulte' | 'voix_ferme';
+export type S5VisualKey =
+  | 'accueil'
+  | 'posture'
+  | 'ecoute'
+  | 'adulte'
+  | 'voix_ferme'
+  | 'diapo3'
+  | 'diapo5'
+  | 'diapo6';
 
 const S5_STORYBOOK_ASSETS: Record<S5VisualKey, { src: string; alt: string }> = {
   accueil: {
@@ -28,6 +39,18 @@ const S5_STORYBOOK_ASSETS: Record<S5VisualKey, { src: string; alt: string }> = {
   voix_ferme: {
     src: s5VoixFermeImg,
     alt: 'Élève droit et calme dans la cour à côté d’un panneau octogonal rouge symbolisant une limite claire',
+  },
+  diapo3: {
+    src: s5Diapo3Img,
+    alt: 'Ferme sans taper — Mes mots et ma posture suffisent pour poser une limite (mains libres, voix posée)',
+  },
+  diapo5: {
+    src: s5Diapo5Img,
+    alt: 'Comparer une voix toute petite qui chuchote stop et une voix claire et ferme qui dit STOP !',
+  },
+  diapo6: {
+    src: s5Diapo6Img,
+    alt: 'Quand dire Stop ? Quand on me pousse, quand on se moque ou quand j’ai peur',
   },
 };
 
