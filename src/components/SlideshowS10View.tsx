@@ -104,9 +104,9 @@ export const SlideshowS10View: React.FC = () => {
     if (currentSlide.kind === 'game_observation') {
       const completed = isS10GameComplete(sceneAnswers);
       const sceneVisualMap: Record<S10SceneId, S10VisualScene> = {
-        aider_ramasser: 'ramasser',
+        aider_ramasser: 'diapo6_ramasser',
         bousculer_rang: 'bousculer',
-        inviter_cour: 'inviter',
+        inviter_cour: 'diapo6_inviter',
       };
       return (
         <div className="space-y-5">
@@ -229,7 +229,7 @@ export const SlideshowS10View: React.FC = () => {
             </div>
           </div>
           <div className="lg:col-span-6 flex justify-center">
-            <S10StorybookImage scene="accueil" className="w-full max-w-lg aspect-[4/3]" />
+            <S10StorybookImage scene="diapo10" className="w-full max-w-lg aspect-[4/3]" />
           </div>
         </div>
       );
@@ -240,10 +240,10 @@ export const SlideshowS10View: React.FC = () => {
       kind_gesture: 'ramasser',
       class_gestures: 'classe',
       yard_gestures: 'inviter',
-      growing_tree: 'accueil',
-      class_poster: 'classe',
-      cp_recap: 'accueil',
-      year_promise: 'accueil',
+      growing_tree: 'diapo5',
+      class_poster: 'diapo7',
+      cp_recap: 'diapo8',
+      year_promise: 'diapo9',
     };
     const visualScene: S10VisualScene = contentVisualMap[currentSlide.kind] || 'accueil';
 

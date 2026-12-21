@@ -221,7 +221,7 @@ export const SlideshowS9View: React.FC = () => {
             </div>
           </div>
           <div className="lg:col-span-6 flex justify-center">
-            <S9StorybookImage scene="accueil" className="w-full max-w-lg aspect-[4/3]" />
+            <S9StorybookImage scene="diapo10" className="w-full max-w-lg aspect-[4/3]" />
           </div>
         </div>
       );
@@ -229,12 +229,12 @@ export const SlideshowS9View: React.FC = () => {
 
     // Standard content slides (2, 3, 4, 5, 7, 8, 9)
     const contentVisualMap: Partial<Record<typeof currentSlide.kind, S9VisualScene>> = {
-      trusted_adult: 'accueil',
+      trusted_adult: 'diapo2',
       chain_members: 'adultes_ecole',
-      why_a_chain: 'accueil',
+      why_a_chain: 'diapo4',
       where_in_school: 'adultes_ecole',
       if_adult_busy: 'classe',
-      home_support: 'accueil',
+      home_support: 'diapo8',
       starter_phrases: 'classe',
     };
     const visualScene: S9VisualScene = contentVisualMap[currentSlide.kind] || 'accueil';

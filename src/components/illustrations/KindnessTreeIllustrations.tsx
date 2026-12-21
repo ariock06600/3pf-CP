@@ -4,13 +4,27 @@ import s10ClasseGestesImg from '../../assets/images/s10_classe_gestes_cp_1797500
 import s10RamasserImg from '../../assets/images/s10_ramasser_cahiers_cp_1797500215805.jpg';
 import s10BousculadeImg from '../../assets/images/s10_bousculade_rang_cp_1797500216457.jpg';
 import s10InviterCourImg from '../../assets/images/s10_inviter_cour_cp_1797500216664.jpg';
+import s10Diapo5Img from '../../assets/images/CP_S10_diapo_5_07851e50.jpg';
+import s10Diapo6RamasserImg from '../../assets/images/CP_S10_diapo_6_Aider_un__l_ve___ramasser_ses_affaires_tomb_es_eb40c5e6.jpg';
+import s10Diapo6InviterImg from '../../assets/images/CP_S10_diapo_6_Dire_Tu_veux_jouer_avec_nous_86e6d9fa.jpg';
+import s10Diapo7Img from '../../assets/images/CP_S10_diapo_7_2ebe0997.jpg';
+import s10Diapo8Img from '../../assets/images/CP_S10_diapo_8_a530c66d.jpg';
+import s10Diapo9Img from '../../assets/images/CP_S10_diapo_9_05c9ecc8.jpg';
+import s10Diapo10Img from '../../assets/images/CP_S10_diapo_10_704d4eed.jpg';
 
 export type S10VisualScene =
   | 'accueil'
   | 'classe'
   | 'ramasser'
   | 'bousculer'
-  | 'inviter';
+  | 'inviter'
+  | 'diapo5'
+  | 'diapo6_ramasser'
+  | 'diapo6_inviter'
+  | 'diapo7'
+  | 'diapo8'
+  | 'diapo9'
+  | 'diapo10';
 
 const S10_IMAGE_MAP: Record<S10VisualScene, { src: string; alt: string }> = {
   accueil: {
@@ -32,6 +46,34 @@ const S10_IMAGE_MAP: Record<S10VisualScene, { src: string; alt: string }> = {
   inviter: {
     src: s10InviterCourImg,
     alt: 'Deux enfants souriants invitant un camarade avec son ballon à jouer dans la cour de récréation',
+  },
+  diapo5: {
+    src: s10Diapo5Img,
+    alt: 'Un arbre qui grandit chaque jour — Chaque petit geste gentil ajoute une nouvelle feuille (aider, partager, inviter)',
+  },
+  diapo6_ramasser: {
+    src: s10Diapo6RamasserImg,
+    alt: 'Élèves souriants qui s’entraident dans le couloir pour ramasser des cahiers et une trousse tombés par terre',
+  },
+  diapo6_inviter: {
+    src: s10Diapo6InviterImg,
+    alt: 'Deux camarades souriants avec un ballon s’approchent d’un élève assis sur le banc pour l’inviter à jouer',
+  },
+  diapo7: {
+    src: s10Diapo7Img,
+    alt: 'Notre affiche collective — Accrochée au mur, elle rappelle les gestes qui font du bien',
+  },
+  diapo8: {
+    src: s10Diapo8Img,
+    alt: 'Tout ce que nous avons appris — Des émotions au respect de la bulle, jusqu’à la chaîne des adultes',
+  },
+  diapo9: {
+    src: s10Diapo9Img,
+    alt: 'Notre promesse pour l’année — Veiller les uns sur les autres dans toute l’école (gentillesse, courage)',
+  },
+  diapo10: {
+    src: s10Diapo10Img,
+    alt: 'Chaque petit geste gentil ajoute une feuille sur notre arbre de classe',
   },
 };
 
